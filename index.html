@@ -3,28 +3,29 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>🐾 幸福牧場尋寶大闖關：國語課本 P.102–103 互動闖關記</title>
+  <title>🐄 幸福牧場尋寶大闖關｜快樂國小戶外教育日（課本 P.102–103）</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@500;700;900&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&family=Noto+Sans+TC:wght@500;700;900&display=swap');
 
     :root {
-      --ink: #3D312A;
-      --ink-soft: #5C4B40;
+      --wood-dark: #5C3A21;
+      --wood-mid: #8B5A2B;
+      --wood-light: #C68B59;
+      --peach-bg: #FDF0DC;
       --cream: #FFFDF7;
-      --yellow: #FFE066;
-      --yellow-light: #FFF9DB;
-      --orange: #FF924C;
-      --orange-light: #FFF0E5;
-      --coral: #FF6B8B;
-      --coral-light: #FFE8EE;
-      --mint: #38D9A9;
-      --mint-light: #E6FCF5;
-      --sky: #4DABF7;
-      --sky-light: #E7F5FF;
-      --purple: #B197FC;
-      --purple-light: #F3F0FF;
-      --shadow-pop: 5px 5px 0px #3D312A;
-      --shadow-sm: 3px 3px 0px #3D312A;
+      --coral: #E66855;
+      --coral-soft: #FDEAE6;
+      --grass: #7BB661;
+      --grass-dark: #4F8A3A;
+      --grass-soft: #EDF7E4;
+      --sky: #74C0FC;
+      --sky-soft: #EBF6FF;
+      --sun: #FFD43B;
+      --sun-soft: #FFF9DB;
+      --ink: #432E20;
+      --ink-soft: #6B513E;
+      --shadow-card: 0 8px 0 rgba(92, 58, 33, 0.16), 0 14px 28px rgba(92, 58, 33, 0.10);
+      --shadow-btn: 0 4px 0 #5C3A21;
     }
 
     * {
@@ -35,26 +36,24 @@
     }
 
     body {
-      font-family: 'Noto Sans TC', "Microsoft JhengHei", "PingFang TC", sans-serif;
-      background-color: var(--cream);
-      background-image:
-        radial-gradient(#E6DEC8 2px, transparent 2px),
-        radial-gradient(#E6DEC8 2px, var(--cream) 2px);
-      background-size: 32px 32px;
-      background-position: 0 0, 16px 16px;
+      font-family: 'Zen Maru Gothic', 'Noto Sans TC', "Microsoft JhengHei", sans-serif;
+      background: linear-gradient(180deg, #D9F0FF 0%, #FDF2DF 320px, #F6E6CB 100%);
       color: var(--ink);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      overflow-x: hidden;
     }
 
-    /* 頂部遊戲狀態列 */
-    .navbar {
+    /* ==================== 頂部可愛木質導覽列 ==================== */
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: #FFF3BF;
-      border-bottom: 3.5px solid var(--ink);
+      background: rgba(255, 251, 240, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 3px solid var(--wood-light);
+      box-shadow: 0 4px 12px rgba(92, 58, 33, 0.08);
       padding: 10px 18px;
       display: flex;
       align-items: center;
@@ -68,32 +67,32 @@
       align-items: center;
       gap: 10px;
       font-weight: 900;
-      font-size: clamp(18px, 2.2vw, 24px);
+      font-size: clamp(18px, 2.2vw, 23px);
+      color: var(--wood-dark);
     }
 
-    .badge-pill {
+    .ribbon-tag {
       background: var(--coral);
       color: #fff;
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 900;
       padding: 4px 12px;
       border-radius: 999px;
-      border: 2.5px solid var(--ink);
-      box-shadow: 2px 2px 0px var(--ink);
-      display: inline-block;
+      box-shadow: 0 2px 0 #A84132;
+      letter-spacing: 0.5px;
     }
 
-    .status-group {
+    .nav-actions {
       display: flex;
       align-items: center;
       gap: 8px;
       flex-wrap: wrap;
     }
 
-    .score-pill {
-      background: #fff;
-      border: 2.5px solid var(--ink);
-      box-shadow: 2px 2px 0px var(--ink);
+    .score-badge {
+      background: var(--sun-soft);
+      border: 2.5px solid var(--wood-mid);
+      color: var(--wood-dark);
       padding: 5px 14px;
       border-radius: 999px;
       font-weight: 900;
@@ -103,11 +102,12 @@
       gap: 6px;
     }
 
+    /* ==================== 繪本風按鈕 ==================== */
     .btn {
       background: #fff;
-      color: var(--ink);
-      border: 2.5px solid var(--ink);
-      box-shadow: 3px 3px 0px var(--ink);
+      color: var(--wood-dark);
+      border: 2.5px solid var(--wood-dark);
+      box-shadow: var(--shadow-btn);
       padding: 8px 16px;
       border-radius: 999px;
       font-size: 16px;
@@ -122,162 +122,258 @@
     }
 
     .btn:hover {
-      transform: translate(-1px, -1px);
-      box-shadow: 4px 4px 0px var(--ink);
-      background: var(--yellow-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 0 var(--wood-dark);
+      background: var(--sun-soft);
     }
 
     .btn:active {
-      transform: translate(2px, 2px);
-      box-shadow: 0px 0px 0px var(--ink);
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 var(--wood-dark);
     }
 
-    .btn.yellow { background: var(--yellow); }
-    .btn.mint { background: var(--mint); }
     .btn.coral { background: var(--coral); color: #fff; }
+    .btn.coral:hover { background: #F07B69; }
+    .btn.grass { background: var(--grass); color: #fff; }
+    .btn.grass:hover { background: #89C46F; }
+    .btn.sun { background: var(--sun); color: var(--wood-dark); }
     .btn.sky { background: var(--sky); color: #fff; }
-    .btn.purple { background: var(--purple); color: #fff; }
     .btn.lg {
-      font-size: 21px;
+      font-size: 20px;
       padding: 13px 30px;
-      border-width: 3.5px;
-      box-shadow: 5px 5px 0px var(--ink);
+      border-width: 3px;
+      box-shadow: 0 6px 0 var(--wood-dark);
     }
 
-    /* 主容器 */
+    /* ==================== 頂部幸福牧場手繪風景橫幅 ==================== */
+    .ranch-hero {
+      width: 100%;
+      max-width: 1040px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+
+    .ranch-scene-frame {
+      background: linear-gradient(180deg, #BCE3FF 0%, #E7F5FF 58%, #A5D675 58%, #85BD55 100%);
+      border: 4px solid var(--wood-dark);
+      border-radius: 28px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: var(--shadow-card);
+    }
+
+    .ranch-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    @keyframes cloudDrift {
+      0%, 100% { transform: translateX(0px); }
+      50% { transform: translateX(14px); }
+    }
+    @keyframes gentleBob {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-4px); }
+    }
+    .cloud-anim { animation: cloudDrift 7s ease-in-out infinite; }
+    .bob-anim { animation: gentleBob 3.2s ease-in-out infinite; }
+
+    /* ==================== 主內容容器 ==================== */
     .container {
       width: 100%;
-      max-width: 980px;
+      max-width: 1000px;
       margin: 0 auto;
-      padding: 18px 16px 60px;
+      padding: 18px 16px 64px;
       flex: 1;
     }
 
-    /* 關卡進度條 */
-    .level-tabs {
+    /* ==================== 牧場尋寶路線進度站牌 ==================== */
+    .trail-nav {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-bottom: 18px;
+      gap: 10px;
+      margin-bottom: 22px;
+      position: relative;
     }
 
-    .level-tab {
-      background: #fff;
-      border: 2.5px solid var(--ink);
-      border-radius: 16px;
-      padding: 8px 6px;
+    .trail-step {
+      background: #FFFBF2;
+      border: 3px solid var(--wood-light);
+      border-radius: 20px;
+      padding: 10px 6px;
       text-align: center;
       font-weight: 900;
       font-size: 14px;
+      color: var(--ink-soft);
       cursor: pointer;
-      opacity: 0.72;
-      transition: all 0.15s;
-      line-height: 1.3;
+      transition: all 0.18s;
+      position: relative;
+      line-height: 1.35;
+      box-shadow: 0 4px 0 rgba(139, 90, 43, 0.2);
     }
 
-    .level-tab.active {
-      background: var(--yellow);
-      opacity: 1;
+    .trail-step:hover {
       transform: translateY(-2px);
-      box-shadow: 3px 3px 0px var(--ink);
+      border-color: var(--wood-dark);
     }
 
-    .level-tab.done {
-      background: var(--mint-light);
-      border-color: #0CA678;
-      opacity: 1;
+    .trail-step.active {
+      background: linear-gradient(180deg, #FFF3BF 0%, #FFE066 100%);
+      border-color: var(--wood-dark);
+      color: var(--wood-dark);
+      transform: translateY(-3px);
+      box-shadow: 0 5px 0 var(--wood-dark);
     }
 
-    /* 畫面切換 */
+    .trail-step.done {
+      background: var(--grass-soft);
+      border-color: var(--grass-dark);
+      color: var(--grass-dark);
+    }
+
+    .step-emoji {
+      display: block;
+      font-size: 22px;
+      margin-bottom: 2px;
+    }
+
+    /* ==================== 畫面切換 ==================== */
     .screen {
       display: none;
-      animation: popIn 0.25s ease-out;
+      animation: fadeUp 0.28s ease-out;
     }
 
     .screen.active {
       display: block;
     }
 
-    @keyframes popIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.98); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    .kawaii-card {
-      background: #fff;
-      border: 3.5px solid var(--ink);
-      border-radius: 26px;
-      padding: 22px;
-      box-shadow: var(--shadow-pop);
-      margin-bottom: 18px;
+    /* ==================== 課本通知單風格卡片 ==================== */
+    .storybook-card {
+      background: var(--cream);
+      border: 3.5px solid var(--wood-dark);
+      border-radius: 28px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-card);
+      margin-bottom: 20px;
+      position: relative;
     }
 
-    .kawaii-card.yellow { background: var(--yellow-light); }
-    .kawaii-card.mint { background: var(--mint-light); }
-    .kawaii-card.pink { background: var(--coral-light); }
-    .kawaii-card.sky { background: var(--sky-light); }
-    .kawaii-card.purple { background: var(--purple-light); }
+    .storybook-card.peach {
+      background: linear-gradient(180deg, #FFF9EE 0%, #FDEFD8 100%);
+    }
 
-    .mascot-box {
+    .storybook-card.grass {
+      background: linear-gradient(180deg, #F6FCF0 0%, #E7F5D8 100%);
+    }
+
+    .card-ribbon-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--coral);
+      color: #fff;
+      font-size: clamp(19px, 2.6vw, 26px);
+      font-weight: 900;
+      padding: 8px 24px;
+      border-radius: 999px;
+      border: 3px solid var(--wood-dark);
+      box-shadow: 0 4px 0 var(--wood-dark);
+      margin-bottom: 14px;
+    }
+
+    /* ==================== 動物導遊對話框 ==================== */
+    .guide-banner {
       display: flex;
       align-items: center;
       gap: 16px;
-      background: #fff;
-      border: 3px solid var(--ink);
-      border-radius: 22px;
-      padding: 14px 18px;
-      box-shadow: var(--shadow-sm);
+      background: #FFFBF0;
+      border: 3px solid var(--wood-dark);
+      border-radius: 24px;
+      padding: 14px 20px;
+      box-shadow: 0 5px 0 rgba(92, 58, 33, 0.15);
       margin-bottom: 18px;
+      position: relative;
     }
 
-    .mascot-icon {
-      width: 64px;
-      height: 64px;
+    .guide-banner.sky { background: var(--sky-soft); }
+    .guide-banner.grass { background: var(--grass-soft); }
+    .guide-banner.coral { background: var(--coral-soft); }
+
+    .guide-avatar {
+      width: 68px;
+      height: 68px;
       border-radius: 50%;
-      border: 3px solid var(--ink);
+      border: 3px solid var(--wood-dark);
       background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 36px;
       flex-shrink: 0;
+      box-shadow: 0 3px 0 var(--wood-dark);
+      overflow: hidden;
     }
 
-    .mascot-text {
-      font-size: 18px;
-      font-weight: 800;
-      line-height: 1.48;
-    }
-
-    .book-cue {
+    .book-pill {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: var(--coral);
-      color: #fff;
+      gap: 5px;
+      background: var(--wood-dark);
+      color: #FFE066;
+      font-size: 14px;
       font-weight: 900;
-      font-size: 15px;
       padding: 4px 14px;
       border-radius: 999px;
-      border: 2px solid var(--ink);
       margin-bottom: 6px;
     }
 
-    /* 題目區塊 */
-    .q-block {
-      background: #fff;
-      border: 3px solid var(--ink);
-      border-radius: 22px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 16px;
+    .guide-speech {
+      font-size: 18px;
+      font-weight: 800;
+      line-height: 1.5;
+      color: var(--ink);
     }
 
-    .q-title {
+    /* ==================== 題目卡片與選項 ==================== */
+    .quest-card {
+      background: #fff;
+      border: 3px solid var(--wood-dark);
+      border-radius: 24px;
+      padding: 20px 22px;
+      box-shadow: 0 6px 0 rgba(92, 58, 33, 0.12);
+      margin-bottom: 18px;
+      position: relative;
+    }
+
+    .q-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .q-num {
+      background: var(--sun);
+      color: var(--wood-dark);
+      border: 2.5px solid var(--wood-dark);
+      border-radius: 14px;
+      padding: 4px 12px;
+      font-weight: 900;
+      font-size: 16px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 var(--wood-dark);
+    }
+
+    .q-text {
       font-size: 20px;
       font-weight: 900;
       line-height: 1.45;
-      margin-bottom: 14px;
       color: var(--ink);
     }
 
@@ -288,146 +384,159 @@
     }
 
     @media (min-width: 640px) {
-      .options-grid.cols-2 {
-        grid-template-columns: 1fr 1fr;
-      }
-      .options-grid.cols-3 {
-        grid-template-columns: repeat(3, 1fr);
-      }
+      .options-grid.cols-2 { grid-template-columns: 1fr 1fr; }
+      .options-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
     }
 
     .opt-btn {
-      background: #FFFDF7;
-      border: 3px solid var(--ink);
-      border-radius: 16px;
-      padding: 13px 16px;
+      background: #FFFDF8;
+      border: 2.5px solid var(--wood-light);
+      border-radius: 18px;
+      padding: 14px 16px;
       font-size: 18px;
       font-weight: 800;
       text-align: left;
       cursor: pointer;
       font-family: inherit;
       color: var(--ink);
-      transition: all 0.12s;
+      transition: all 0.14s;
       display: flex;
       align-items: center;
       gap: 10px;
+      box-shadow: 0 3px 0 rgba(139, 90, 43, 0.18);
     }
 
     .opt-btn:hover {
-      background: var(--yellow-light);
+      background: var(--sun-soft);
+      border-color: var(--wood-dark);
       transform: translateY(-2px);
+      box-shadow: 0 5px 0 rgba(92, 58, 33, 0.25);
     }
 
     .opt-btn.correct {
-      background: #D3F9D8 !important;
-      border-color: #2B8A3E !important;
-      color: #1B4332 !important;
+      background: #E2F7D5 !important;
+      border-color: var(--grass-dark) !important;
+      color: #245714 !important;
+      box-shadow: 0 4px 0 var(--grass-dark) !important;
     }
 
     .opt-btn.wrong {
-      background: #FFE3E3 !important;
-      border-color: #C92A2A !important;
-      color: #A61E4D !important;
+      background: #FFE5E0 !important;
+      border-color: var(--coral) !important;
+      color: #9E2A1C !important;
     }
 
-    /* 複選背包物品卡 */
-    .item-chip {
-      background: #FFFDF7;
-      border: 3px solid var(--ink);
-      border-radius: 16px;
-      padding: 12px 14px;
+    /* 書包複選卡片 */
+    .bag-chip {
+      background: #FFFDF8;
+      border: 2.5px solid var(--wood-light);
+      border-radius: 18px;
+      padding: 14px 12px;
       font-size: 18px;
       font-weight: 900;
       cursor: pointer;
       text-align: center;
-      transition: all 0.12s;
+      transition: all 0.14s;
       user-select: none;
+      box-shadow: 0 3px 0 rgba(139, 90, 43, 0.18);
     }
 
-    .item-chip.selected {
-      background: var(--yellow);
-      box-shadow: 3px 3px 0px var(--ink);
+    .bag-chip:hover {
+      border-color: var(--wood-dark);
       transform: translateY(-2px);
     }
 
-    .feedback-msg {
+    .bag-chip.selected {
+      background: var(--sun);
+      border-color: var(--wood-dark);
+      box-shadow: 0 4px 0 var(--wood-dark);
+      transform: translateY(-2px);
+    }
+
+    .feedback-box {
       display: none;
-      margin-top: 12px;
-      padding: 12px 16px;
-      border-radius: 14px;
-      border: 2.5px dashed var(--ink);
+      margin-top: 14px;
+      padding: 13px 16px;
+      border-radius: 16px;
+      border: 2.5px dashed var(--wood-dark);
       font-size: 17px;
       font-weight: 800;
-      line-height: 1.48;
+      line-height: 1.5;
     }
 
-    .feedback-msg.show {
+    .feedback-box.show {
       display: block;
-      animation: popIn 0.2s ease-out;
+      animation: fadeUp 0.2s ease-out;
     }
 
-    .feedback-msg.good {
-      background: #E6FCF5;
-      color: #087F5B;
+    .feedback-box.good {
+      background: #EBF9E0;
+      border-color: var(--grass-dark);
+      color: #245714;
     }
 
-    .feedback-msg.hint {
-      background: #FFF0F6;
-      color: #C2255C;
+    .feedback-box.hint {
+      background: #FFF0EC;
+      border-color: var(--coral);
+      color: #A63426;
     }
 
-    /* 密碼鎖輸入 */
+    /* 密碼鎖輸入列 */
     .lock-row {
       display: flex;
       align-items: center;
       gap: 12px;
       flex-wrap: wrap;
-      margin-top: 8px;
       font-size: 18px;
       font-weight: 900;
-    }
-
-    .pin-input {
-      font-size: 24px;
-      font-weight: 900;
-      width: 140px;
-      padding: 10px 14px;
-      border: 3px solid var(--ink);
-      border-radius: 14px;
-      text-align: center;
-      font-family: inherit;
-      background: var(--yellow-light);
+      background: var(--sun-soft);
+      padding: 14px 16px;
+      border-radius: 18px;
+      border: 2.5px dashed var(--wood-light);
     }
 
     .cute-input {
       font-size: 19px;
       font-weight: 900;
       padding: 11px 16px;
-      border: 3px solid var(--ink);
+      border: 3px solid var(--wood-dark);
       border-radius: 16px;
       font-family: inherit;
       background: #fff;
-      box-shadow: 3px 3px 0px var(--ink);
+      color: var(--ink);
+      box-shadow: 0 3px 0 rgba(92, 58, 33, 0.2);
     }
 
-    .hl {
-      background: linear-gradient(transparent 55%, var(--yellow) 55%);
-      padding: 0 4px;
+    .pin-input {
+      font-size: 24px;
       font-weight: 900;
+      width: 130px;
+      padding: 8px 12px;
+      border: 3px solid var(--wood-dark);
+      border-radius: 14px;
+      text-align: center;
+      font-family: inherit;
+      background: #fff;
     }
 
-    .hl-pink {
-      background: linear-gradient(transparent 55%, #FFB3C6 55%);
-      padding: 0 4px;
-      font-weight: 900;
+    /* ==================== 證書木框樣式 ==================== */
+    .diploma-card {
+      background: linear-gradient(180deg, #FFFDF5 0%, #FFF3D6 100%);
+      border: 6px double var(--wood-dark);
+      border-radius: 32px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: var(--shadow-card);
+      position: relative;
     }
 
-    /* Modal 視窗 */
+    /* ==================== 彈出視窗 Modal ==================== */
     .modal-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(30, 22, 16, 0.78);
+      background: rgba(58, 38, 22, 0.72);
+      backdrop-filter: blur(4px);
       z-index: 500;
       align-items: center;
       justify-content: center;
@@ -435,15 +544,13 @@
       overflow-y: auto;
     }
 
-    .modal-backdrop.open {
-      display: flex;
-    }
+    .modal-backdrop.open { display: flex; }
 
     .modal-box {
       background: var(--cream);
-      border: 4px solid var(--ink);
+      border: 4px solid var(--wood-dark);
       border-radius: 28px;
-      box-shadow: 8px 8px 0px #000;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.3);
       width: 100%;
       max-width: 820px;
       max-height: 90vh;
@@ -457,85 +564,213 @@
       margin: 10px 0;
       font-size: 16px;
       background: #fff;
-      border: 2.5px solid var(--ink);
+      border: 2.5px solid var(--wood-dark);
     }
 
     .cute-table th, .cute-table td {
-      border: 2px solid var(--ink);
-      padding: 8px 10px;
+      border: 2px solid var(--wood-dark);
+      padding: 9px 10px;
       text-align: center;
       font-weight: 800;
     }
 
     .cute-table th {
-      background: var(--yellow);
+      background: var(--sun);
+      color: var(--wood-dark);
+    }
+
+    /* 答對彩帶特效粒子 */
+    .confetti-piece {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 999;
+      animation: confettiFall 1.1s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) rotate(540deg) scale(0.4); opacity: 0; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 頂部狀態列 -->
-  <nav class="navbar">
+  <!-- 頂部木質繪本導覽列 -->
+  <nav class="topbar">
     <div class="brand">
-      <span class="badge-pill">康軒四上國語 P.102–103</span>
+      <span class="ribbon-tag">康軒四上國語 P.102–103</span>
       <span>🐄 幸福牧場尋寶大闖關</span>
     </div>
-    <div class="status-group">
-      <button class="btn yellow" onclick="openModal('noteModal')">📖 課本重點筆記卡</button>
-      <button class="btn purple" onclick="openQrModal()">📱 顯示 QR Code</button>
-      <div class="score-pill">⭐ 寶石：<span id="scoreDisplay">0</span> / 100</div>
+    <div class="nav-actions">
+      <button class="btn sun" onclick="openModal('noteModal')">📖 重點筆記卡</button>
+      <button class="btn coral" onclick="openQrModal()">📱 QR Code</button>
+      <div class="score-badge">⭐ 牧場徽章：<span id="scoreDisplay">0</span> / 100</div>
     </div>
   </nav>
 
+  <!-- 課本風格手繪插畫橫幅（幸福牧場全景） -->
+  <div class="ranch-hero">
+    <div class="ranch-scene-frame">
+      <svg class="ranch-svg" viewBox="0 0 1000 185" xmlns="http://www.w3.org/2000/svg">
+        <!-- 太陽與雲朵 -->
+        <circle cx="910" cy="46" r="28" fill="#FFD43B" stroke="#5C3A21" stroke-width="3"/>
+        <g class="cloud-anim" opacity="0.95">
+          <path d="M90,55 Q90,34 112,34 Q122,20 144,24 Q162,24 166,40 Q182,42 180,58 Z" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.5"/>
+          <path d="M680,46 Q680,30 698,30 Q708,18 726,22 Q742,24 744,36 Q758,38 756,50 Z" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.5"/>
+        </g>
+
+        <!-- 遠山與牧場草坡 -->
+        <path d="M0,125 Q180,75 370,115 T740,105 T1000,120 L1000,185 L0,185 Z" fill="#A6D96A" stroke="#5C3A21" stroke-width="2.5"/>
+        <path d="M0,145 Q260,112 520,140 T1000,132 L1000,185 L0,185 Z" fill="#82BC54" stroke="#5C3A21" stroke-width="2.5"/>
+
+        <!-- 白色木頭牧場柵欄 -->
+        <g stroke="#5C3A21" stroke-width="2.5" fill="#FFFDF7">
+          <rect x="20" y="132" width="180" height="8" rx="3"/>
+          <rect x="20" y="148" width="180" height="8" rx="3"/>
+          <rect x="35" y="122" width="12" height="44" rx="4"/>
+          <rect x="85" y="122" width="12" height="44" rx="4"/>
+          <rect x="135" y="122" width="12" height="44" rx="4"/>
+          <rect x="180" y="122" width="12" height="44" rx="4"/>
+
+          <rect x="780" y="132" width="200" height="8" rx="3"/>
+          <rect x="780" y="148" width="200" height="8" rx="3"/>
+          <rect x="800" y="122" width="12" height="44" rx="4"/>
+          <rect x="855" y="122" width="12" height="44" rx="4"/>
+          <rect x="910" y="122" width="12" height="44" rx="4"/>
+          <rect x="960" y="122" width="12" height="44" rx="4"/>
+        </g>
+
+        <!-- 左側：紅色屋頂園區餐廳小屋 -->
+        <g transform="translate(215, 62)">
+          <rect x="10" y="34" width="84" height="54" rx="6" fill="#FFF5E1" stroke="#5C3A21" stroke-width="3"/>
+          <polygon points="0,38 52,4 104,38" fill="#E66855" stroke="#5C3A21" stroke-width="3" stroke-linejoin="round"/>
+          <rect x="39" y="54" width="26" height="34" rx="4" fill="#C68B59" stroke="#5C3A21" stroke-width="2.5"/>
+          <rect x="18" y="48" width="14" height="16" rx="3" fill="#A5D8FF" stroke="#5C3A21" stroke-width="2"/>
+          <rect x="72" y="48" width="14" height="16" rx="3" fill="#A5D8FF" stroke="#5C3A21" stroke-width="2"/>
+          <rect x="26" y="25" width="52" height="15" rx="6" fill="#FFE066" stroke="#5C3A21" stroke-width="2"/>
+          <text x="52" y="36" text-anchor="middle" font-size="10" font-weight="900" fill="#5C3A21">園區餐廳</text>
+        </g>
+
+        <!-- 中央：幸福牧場木頭大門牌坊（呼應課本 P.103 附件二！） -->
+        <g transform="translate(385, 34)">
+          <rect x="22" y="45" width="18" height="100" rx="6" fill="#8B5A2B" stroke="#5C3A21" stroke-width="3"/>
+          <rect x="190" y="45" width="18" height="100" rx="6" fill="#8B5A2B" stroke="#5C3A21" stroke-width="3"/>
+          <rect x="6" y="18" width="218" height="58" rx="16" fill="#A46B39" stroke="#5C3A21" stroke-width="3.5"/>
+          <rect x="16" y="26" width="198" height="42" rx="11" fill="#FDEFD8" stroke="#5C3A21" stroke-width="2.5"/>
+          <text x="115" y="54" text-anchor="middle" font-size="23" font-weight="900" fill="#5C3A21">🌸 幸福牧場 🌸</text>
+          <!-- 下方小標語 -->
+          <rect x="44" y="84" width="142" height="28" rx="14" fill="#E66855" stroke="#5C3A21" stroke-width="2.5"/>
+          <text x="115" y="103" text-anchor="middle" font-size="14" font-weight="900" fill="#FFFFFF">快樂國小戶外教育日</text>
+        </g>
+
+        <!-- 右側：可愛乳牛（呼應課本乳牛區！） -->
+        <g class="bob-anim" transform="translate(650, 86)">
+          <!-- 身體 -->
+          <ellipse cx="52" cy="48" rx="38" ry="26" fill="#FFFFFF" stroke="#5C3A21" stroke-width="3"/>
+          <ellipse cx="42" cy="40" rx="12" ry="9" fill="#432E20"/>
+          <ellipse cx="68" cy="52" rx="10" ry="7" fill="#432E20"/>
+          <!-- 腳 -->
+          <rect x="28" y="66" width="10" height="18" rx="4" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.5"/>
+          <rect x="64" y="66" width="10" height="18" rx="4" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.5"/>
+          <!-- 頭 -->
+          <circle cx="24" cy="36" r="20" fill="#FFFFFF" stroke="#5C3A21" stroke-width="3"/>
+          <ellipse cx="24" cy="45" rx="15" ry="10" fill="#FFC9C9" stroke="#5C3A21" stroke-width="2.5"/>
+          <!-- 牛角與耳朵 -->
+          <path d="M12,18 Q10,8 18,14" fill="#FFE066" stroke="#5C3A21" stroke-width="2.5"/>
+          <path d="M36,18 Q38,8 30,14" fill="#FFE066" stroke="#5C3A21" stroke-width="2.5"/>
+          <circle cx="17" cy="31" r="3" fill="#432E20"/>
+          <circle cx="31" cy="31" r="3" fill="#432E20"/>
+          <circle cx="19" cy="44" r="2" fill="#5C3A21"/>
+          <circle cx="29" cy="44" r="2" fill="#5C3A21"/>
+          <!-- 鈴鐺 -->
+          <circle cx="26" cy="59" r="5" fill="#FFD43B" stroke="#5C3A21" stroke-width="2"/>
+        </g>
+
+        <!-- 左下：可愛小白兔（呼應可愛動物區！） -->
+        <g class="bob-anim" style="animation-delay:0.6s;" transform="translate(95, 114)">
+          <ellipse cx="22" cy="14" rx="5" ry="14" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.5"/>
+          <ellipse cx="34" cy="14" rx="5" ry="14" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.5"/>
+          <circle cx="28" cy="34" r="16" fill="#FFFFFF" stroke="#5C3A21" stroke-width="2.5"/>
+          <circle cx="22" cy="32" r="2.5" fill="#432E20"/>
+          <circle cx="34" cy="32" r="2.5" fill="#432E20"/>
+          <circle cx="18" cy="37" r="3" fill="#FFA8A8"/>
+          <circle cx="38" cy="37" r="3" fill="#FFA8A8"/>
+          <polygon points="26,35 30,35 28,38" fill="#E66855"/>
+        </g>
+
+        <!-- 右下：彩色小花點綴 -->
+        <g transform="translate(835, 152)">
+          <circle cx="0" cy="0" r="7" fill="#FF8787" stroke="#5C3A21" stroke-width="2"/>
+          <circle cx="0" cy="0" r="3" fill="#FFE066"/>
+          <circle cx="38" cy="6" r="7" fill="#FFE066" stroke="#5C3A21" stroke-width="2"/>
+          <circle cx="38" cy="6" r="3" fill="#E66855"/>
+          <circle cx="76" cy="-2" r="7" fill="#74C0FC" stroke="#5C3A21" stroke-width="2"/>
+          <circle cx="76" cy="-2" r="3" fill="#FFE066"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- 主舞台容器 -->
   <div class="container">
-    <!-- 關卡進度籤 -->
-    <div class="level-tabs">
-      <div class="level-tab active" id="tab0" onclick="goScreen(0)">🏠 探險報到</div>
-      <div class="level-tab" id="tab1" onclick="goScreen(1)">🏷️ 第一關<br>讀標題找通知</div>
-      <div class="level-tab" id="tab2" onclick="goScreen(2)">📋 第二關<br>讀表格查時間</div>
-      <div class="level-tab" id="tab3" onclick="goScreen(3)">🗺️ 第三關<br>看圖文走路線</div>
-      <div class="level-tab" id="tab4" onclick="goScreen(4)">🏆 魔王關<br>跨圖表破案</div>
+    <!-- 牧場尋寶路線站牌進度條 -->
+    <div class="trail-nav">
+      <div class="trail-step active" id="tab0" onclick="goScreen(0)">
+        <span class="step-emoji">🚩</span>大門報到
+      </div>
+      <div class="trail-step" id="tab1" onclick="goScreen(1)">
+        <span class="step-emoji">🏷️</span>第一關<br>讀標題
+      </div>
+      <div class="trail-step" id="tab2" onclick="goScreen(2)">
+        <span class="step-emoji">📋</span>第二關<br>讀表格
+      </div>
+      <div class="trail-step" id="tab3" onclick="goScreen(3)">
+        <span class="step-emoji">🗺️</span>第三關<br>看圖文
+      </div>
+      <div class="trail-step" id="tab4" onclick="goScreen(4)">
+        <span class="step-emoji">🏆</span>魔王關<br>跨圖破案
+      </div>
     </div>
 
     <!-- ==================== Screen 0: 探險隊報到首頁 ==================== -->
     <section class="screen active" id="screen0">
-      <div class="kawaii-card yellow" style="text-align:center; padding:30px 20px;">
-        <div style="font-size:66px; margin-bottom:6px;">🐶 🐄 🐰 🦜</div>
-        <h1 style="font-size:clamp(26px, 4vw, 42px); font-weight:900; margin-bottom:10px;">
-          《快樂國小戶外教育日》課本尋寶大闖關！
-        </h1>
-        <p style="font-size:19px; font-weight:800; color:var(--ink-soft); max-width:680px; margin:0 auto 18px; line-height:1.55;">
-          ⚠️ <strong>注意！</strong>網頁上不會直接把通知單印出來喔！<br>
-          請立刻翻開你桌上的<strong>《國語課本》第 102、103 頁</strong>，<br>
-          一邊看課本的「通知單、活動時間表、幸福牧場路線圖」，一邊破解所有關卡！
+      <div class="storybook-card peach" style="text-align:center;">
+        <div class="card-ribbon-title">🌸 快樂國小戶外教育日・尋寶通行證 🌸</div>
+        <p style="font-size:19px; font-weight:800; color:var(--ink-soft); max-width:680px; margin:6px auto 18px; line-height:1.6;">
+          歡迎來到<strong>幸福牧場</strong>！<br>
+          請先翻開你桌上的<strong>《國語課本》第 102、103 頁</strong>，<br>
+          我們要一邊看課本的通知單、時間表與園區路線圖，一邊收集 <strong>100 顆牧場徽章</strong>！
         </p>
 
-        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:18px;">
-          <input type="number" id="studentNo" class="cute-input" placeholder="座號 (例: 05)" style="width:160px;" min="1" max="50">
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-bottom:20px;">
+          <input type="number" id="studentNo" class="cute-input" placeholder="座號 (例: 05)" style="width:165px;" min="1" max="50">
           <input type="text" id="studentName" class="cute-input" placeholder="輸入你的名字" style="width:220px;">
-          <select id="studentTeam" class="cute-input" style="width:180px;">
+          <select id="studentTeam" class="cute-input" style="width:185px;">
             <option value="401班探險隊">🔵 401班探險隊</option>
             <option value="402班探險隊">🔴 402班探險隊</option>
           </select>
         </div>
 
-        <button class="btn mint lg" onclick="startAdventure()">🚀 我已翻開課本 P.102–103，出發尋寶！</button>
+        <button class="btn grass lg" onclick="startAdventure()">🚀 翻開課本 P.102–103，進入牧場尋寶！</button>
       </div>
 
-      <div class="kawaii-card">
-        <h3 style="font-size:21px; font-weight:900; margin-bottom:12px;">🔍 課本 P.102 教我們的「三大尋寶法寶」</h3>
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:12px; font-size:17px; font-weight:800;">
-          <div style="background:var(--yellow-light); border:2.5px solid var(--ink); border-radius:16px; padding:12px;">
-            🏷️ <strong>法寶一：讀標題</strong><br>
-            留意通知單裡的標題，立刻知道重點藏在哪一區！
+      <div class="storybook-card">
+        <h3 style="font-size:21px; font-weight:900; margin-bottom:14px; color:var(--wood-dark);">🔍 課本 P.102 教我們的「非連續文本三大法寶」</h3>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:14px; font-size:17px; font-weight:800;">
+          <div style="background:var(--sun-soft); border:2.5px solid var(--wood-dark); border-radius:20px; padding:14px;">
+            🏷️ <strong>(一) 讀標題</strong><br>
+            留意通知單中的標題，立刻知道重點藏在【行程說明】還是【注意事項】！
           </div>
-          <div style="background:var(--sky-light); border:2.5px solid var(--ink); border-radius:16px; padding:12px;">
-            📋 <strong>法寶二：讀表格</strong><br>
-            用「橫列 × 直欄」交叉比對，快速查出各班時間與地點！
+          <div style="background:var(--sky-soft); border:2.5px solid var(--wood-dark); border-radius:20px; padding:14px;">
+            📋 <strong>(二) 讀表格</strong><br>
+            找到附件一《活動時間表》，用「時間橫列 × 班級直欄」一眼查出答案！
           </div>
-          <div style="background:var(--mint-light); border:2.5px solid var(--ink); border-radius:16px; padding:12px;">
-            🗺️ <strong>法寶三：看圖文</strong><br>
-            認清箭頭圖例（實線／虛線）與相對位置，走遍牧場不迷路！
+          <div style="background:var(--grass-soft); border:2.5px solid var(--wood-dark); border-radius:20px; padding:14px;">
+            🗺️ <strong>(三) 看圖文</strong><br>
+            看懂附件二地圖的「實線／虛線箭頭」與目前位置，走遍牧場不迷路！
           </div>
         </div>
       </div>
@@ -543,274 +778,256 @@
 
     <!-- ==================== Screen 1: 第一關 讀標題找通知 ==================== -->
     <section class="screen" id="screen1">
-      <div class="mascot-box" style="background:var(--yellow-light);">
-        <div class="mascot-icon">🐶</div>
-        <div class="mascot-text">
-          <span class="book-cue">📖 請看課本 P.102「(一) 讀標題」＆ P.103 上半部通知單</span><br>
-          <strong>柴柴偵探波波：</strong>「第一關考考你會不會用『<strong>讀標題</strong>』快速鎖定訊息！快翻看課本第 103 頁的《快樂國小戶外教育日通知單》！」
+      <div class="guide-banner">
+        <div class="guide-avatar" style="font-size:38px;">🐶</div>
+        <div>
+          <span class="book-pill">📖 請看課本 P.102「(一) 讀標題」＆ P.103 上半部通知單</span>
+          <div class="guide-speech">
+            <strong>牧場小偵探波波：</strong>「第一關考驗你會不會看『<strong>標題</strong>』快速抓重點！快翻看課本第 103 頁的《快樂國小戶外教育日通知單》！」
+          </div>
         </div>
       </div>
 
-      <!-- Q1-1 (10分) -->
-      <div class="q-block" id="q1_1">
-        <div class="q-title">🔍 第 1 題（10分）：快樂國小預計在「幾月幾日」前往哪一個地方進行戶外教育日？</div>
+      <!-- Q1-1 -->
+      <div class="quest-card" id="q1_1">
+        <div class="q-header">
+          <span class="q-num">第 1 題</span>
+          <div class="q-text">快樂國小預計在「幾月幾日」前往哪一個地方進行戶外教育日？</div>
+        </div>
         <div class="options-grid cols-2">
-          <button class="opt-btn" onclick="checkMcq('q1_1', this, false, '🐶 波波提示：請看課本第 103 頁通知單最上面「各位同學：」第一行喔！日期不是 12 月 15 日。')">
-            🅰️ 12 月 15 日，快樂動物園
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q1_1', this, true, '🎉 答對了！（+10 寶石）課本 P.103 通知單第一行清楚寫著：「本校將於 12 月 5 日，前往幸福牧場參觀。」', 10)">
-            🅱️ 12 月 5 日，幸福牧場
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q1_1', this, false, '🐶 波波提示：再看仔細一點！課本 P.103「各位同學：」寫的是 12 月幾日、什麼牧場呢？')">
-            🅲️ 12 月 5 日，開心農場
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q1_1', this, false, '🐶 波波提示：這題答案藏在課本 P.103 通知單開頭「各位同學：」的第一句喔！')">
-            🅳️ 11 月 5 日，幸福牧場
-          </button>
+          <button class="opt-btn" onclick="checkMcq('q1_1', this, false, '🐶 波波提示：請看課本第 103 頁通知單最上面「各位同學：」第一行喔！日期不是 12 月 15 日。')">🅰️ 12 月 15 日，快樂動物園</button>
+          <button class="opt-btn" onclick="checkMcq('q1_1', this, true, '🎉 答對了！（+10 徽章）課本 P.103 通知單第一行清楚寫著：「本校將於 12 月 5 日，前往幸福牧場參觀。」', 10)">🅱️ 12 月 5 日，幸福牧場</button>
+          <button class="opt-btn" onclick="checkMcq('q1_1', this, false, '🐶 波波提示：再看仔細一點！課本 P.103「各位同學：」寫的是 12 月幾日、什麼牧場呢？')">🅲️ 12 月 5 日，開心農場</button>
+          <button class="opt-btn" onclick="checkMcq('q1_1', this, false, '🐶 波波提示：這題答案藏在課本 P.103 通知單開頭「各位同學：」的第一句喔！')">🅳️ 11 月 5 日，幸福牧場</button>
         </div>
-        <div class="feedback-msg"></div>
+        <div class="feedback-box"></div>
       </div>
 
-      <!-- Q1-2 (10分) -->
-      <div class="q-block" id="q1_2">
-        <div class="q-title">⏰ 第 2 題（10分）：看課本 P.103【行程說明】，同學早上幾點幾分要在「快樂國小川堂前」集合？（小心別跟出發時間搞混囉！）</div>
+      <!-- Q1-2 -->
+      <div class="quest-card" id="q1_2">
+        <div class="q-header">
+          <span class="q-num">第 2 題</span>
+          <div class="q-text">看課本 P.103【行程說明】，同學早上幾點幾分要在「快樂國小川堂前」集合？（小心別跟出發時間搞混囉！）</div>
+        </div>
         <div class="options-grid cols-2">
-          <button class="opt-btn" onclick="checkMcq('q1_2', this, false, '🐶 波波提示：8:00 還沒集合喔！把手指移到課本 P.103【行程說明】的第一個時間數字！')">
-            🅰️ 早上 8:00
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q1_2', this, true, '🎉 眼睛超利！（+10 寶石）8:30 在快樂國小川堂前集合，9:00 才是準時搭遊覽車出發！沒掉進陷阱裡！', 10)">
-            🅱️ 早上 8:30
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q1_2', this, false, '🐶 波波提示：差一點點！9:00 是「準時搭乘遊覽車出發」的時間，題目問的是在川堂前「集合」的時間喔！')">
-            🅲️ 早上 9:00
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q1_2', this, false, '🐶 波波提示：12:00 已經在園區餐廳吃午餐啦！請回課本 P.103【行程說明】找「川堂前集合」四個字！')">
-            🅳️ 中午 12:00
-          </button>
+          <button class="opt-btn" onclick="checkMcq('q1_2', this, false, '🐶 波波提示：8:00 還沒集合喔！把手指移到課本 P.103【行程說明】的第一個時間數字！')">🅰️ 早上 8:00</button>
+          <button class="opt-btn" onclick="checkMcq('q1_2', this, true, '🎉 眼睛超利！（+10 徽章）8:30 在快樂國小川堂前集合，9:00 才是準時搭遊覽車出發！沒掉進陷阱裡！', 10)">🅱️ 早上 8:30</button>
+          <button class="opt-btn" onclick="checkMcq('q1_2', this, false, '🐶 波波提示：差一點點！9:00 是「準時搭乘遊覽車出發」的時間，題目問的是在川堂前「集合」的時間喔！')">🅲️ 早上 9:00</button>
+          <button class="opt-btn" onclick="checkMcq('q1_2', this, false, '🐶 波波提示：12:00 已經在園區餐廳吃午餐啦！請回課本 P.103【行程說明】找「川堂前集合」四個字！')">🅳️ 中午 12:00</button>
         </div>
-        <div class="feedback-msg"></div>
+        <div class="feedback-box"></div>
       </div>
 
-      <!-- Q1-3 (10分) 互動整理書包複選題 -->
-      <div class="q-block" id="q1_3">
-        <div class="q-title">🎒 第 3 題（10分）【整理書包任務】：快看課本 P.103【注意事項】的「攜帶物品」，請點選出通知單規定要帶的 <strong>4 項物品</strong>（小心裡面混了 2 樣不能帶的東西喔！）：</div>
+      <!-- Q1-3 -->
+      <div class="quest-card" id="q1_3">
+        <div class="q-header">
+          <span class="q-num">第 3 題</span>
+          <div class="q-text">【整理書包任務】快看課本 P.103【注意事項】的「攜帶物品」，請點選出通知單規定要帶的 <strong>4 項物品</strong>（小心裡面混了 2 樣不能帶的東西喔！）：</div>
+        </div>
         <div class="options-grid cols-3" id="bagItems">
-          <div class="item-chip" data-correct="true" onclick="this.classList.toggle('selected')">🪪 個人名牌</div>
-          <div class="item-chip" data-correct="false" onclick="this.classList.toggle('selected')">🎮 電動遊戲機</div>
-          <div class="item-chip" data-correct="true" onclick="this.classList.toggle('selected')">☂️ 雨具、帽子</div>
-          <div class="item-chip" data-correct="true" onclick="this.classList.toggle('selected')">📓 活動觀察記錄本</div>
-          <div class="item-chip" data-correct="false" onclick="this.classList.toggle('selected')">🛹 滑板車</div>
-          <div class="item-chip" data-correct="true" onclick="this.classList.toggle('selected')">💧 藥品、衛生紙、水</div>
+          <div class="bag-chip" data-correct="true" onclick="this.classList.toggle('selected')">🪪 個人名牌</div>
+          <div class="bag-chip" data-correct="false" onclick="this.classList.toggle('selected')">🎮 電動遊戲機</div>
+          <div class="bag-chip" data-correct="true" onclick="this.classList.toggle('selected')">☂️ 雨具、帽子</div>
+          <div class="bag-chip" data-correct="true" onclick="this.classList.toggle('selected')">📓 活動觀察記錄本</div>
+          <div class="bag-chip" data-correct="false" onclick="this.classList.toggle('selected')">🛹 滑板車</div>
+          <div class="bag-chip" data-correct="true" onclick="this.classList.toggle('selected')">💧 藥品、衛生紙、水</div>
         </div>
         <div style="margin-top:14px;">
-          <button class="btn yellow" onclick="checkBag()">✅ 檢查我的戶外教育書包！</button>
+          <button class="btn sun" onclick="checkBag(this)">✅ 檢查我的戶外教育書包！</button>
         </div>
-        <div class="feedback-msg"></div>
+        <div class="feedback-box"></div>
       </div>
 
-      <div style="text-align:right; margin-top:16px;">
-        <button class="btn mint lg" onclick="goScreen(2)">前往第二關：讀表格查時間 ➡️</button>
+      <div style="text-align:right;">
+        <button class="btn grass lg" onclick="goScreen(2)">前往第二關：讀表格查時間 ➡️</button>
       </div>
     </section>
 
     <!-- ==================== Screen 2: 第二關 讀表格查時間 ==================== -->
     <section class="screen" id="screen2">
-      <div class="mascot-box" style="background:var(--sky-light);">
-        <div class="mascot-icon">📋</div>
-        <div class="mascot-text">
-          <span class="book-cue">📖 請看課本 P.102「(二) 讀表格」＆ P.103 附件一《活動時間表》</span><br>
-          <strong>柴柴偵探波波：</strong>「第二關我們來挑戰課本 P.103 左下角的『<strong>附件一：活動時間表</strong>』！記得用『橫列（時間）× 直欄（班級）』交叉對照喔！」
+      <div class="guide-banner sky">
+        <div class="guide-avatar" style="font-size:38px;">📋</div>
+        <div>
+          <span class="book-pill">📖 請看課本 P.102「(二) 讀表格」＆ P.103 附件一《活動時間表》</span>
+          <div class="guide-speech">
+            <strong>牧場小偵探波波：</strong>「第二關我們來挑戰課本 P.103 左下角的『<strong>附件一：活動時間表</strong>』！記得用『橫列（時間）× 直欄（班級）』交叉對照喔！」
+          </div>
         </div>
       </div>
 
-      <!-- Q2-1 (10分) -->
-      <div class="q-block" id="q2_1">
-        <div class="q-title">🦜 第 4 題（10分）：查查看課本 P.103《活動時間表》，早上 <strong>10:00～11:00</strong> 時，<strong>402 班</strong>在哪一個地點參觀？</div>
+      <!-- Q2-1 -->
+      <div class="quest-card" id="q2_1">
+        <div class="q-header">
+          <span class="q-num">第 4 題</span>
+          <div class="q-text">查查看課本 P.103《活動時間表》，早上 <strong>10:00～11:00</strong> 時，<strong>402 班</strong>在哪一個地點參觀？</div>
+        </div>
         <div class="options-grid cols-2">
-          <button class="opt-btn" onclick="checkMcq('q2_1', this, false, '🐶 波波提示：哎呀！早上 10:00～11:00 在「鳥園」的是 401 班喔！手指再往右移一格看 402 班！')">
-            🅰️ 鳥園
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q2_1', this, true, '🎉 交叉比對成功！（+10 寶石）10:00～11:00 時，401 班去鳥園，402 班則是在「可愛動物區」！', 10)">
-            🅱️ 可愛動物區
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q2_1', this, false, '🐶 波波提示：教育中心是下午的行程喔！請看表格左邊「10:00～11:00」那一列！')">
-            🅲️ 教育中心
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q2_1', this, false, '🐶 波波提示：乳牛區是下午才能去的喔！請再對照一次「10:00～11:00」與「402」的交叉格！')">
-            🅳️ 乳牛區
-          </button>
+          <button class="opt-btn" onclick="checkMcq('q2_1', this, false, '🐶 波波提示：哎呀！早上 10:00～11:00 在「鳥園」的是 401 班喔！手指再往右移一格看 402 班！')">🅰️ 鳥園</button>
+          <button class="opt-btn" onclick="checkMcq('q2_1', this, true, '🎉 交叉比對成功！（+10 徽章）10:00～11:00 時，401 班去鳥園，402 班則是在「可愛動物區」！', 10)">🅱️ 可愛動物區</button>
+          <button class="opt-btn" onclick="checkMcq('q2_1', this, false, '🐶 波波提示：教育中心是下午的行程喔！請看表格左邊「10:00～11:00」那一列！')">🅲️ 教育中心</button>
+          <button class="opt-btn" onclick="checkMcq('q2_1', this, false, '🐶 波波提示：乳牛區是下午才能去的喔！請再對照一次「10:00～11:00」與「402」的交叉格！')">🅳️ 乳牛區</button>
         </div>
-        <div class="feedback-msg"></div>
+        <div class="feedback-box"></div>
       </div>
 
-      <!-- Q2-2 (10分) -->
-      <div class="q-block" id="q2_2">
-        <div class="q-title">🥛 第 5 題（10分）：好期待喝牧場鮮奶！看課本 P.103《活動時間表》，<strong>401 班</strong>是在什麼時段去「乳牛區（每人一瓶鮮奶）」？</div>
+      <!-- Q2-2 -->
+      <div class="quest-card" id="q2_2">
+        <div class="q-header">
+          <span class="q-num">第 5 題</span>
+          <div class="q-text">好期待喝牧場鮮奶！看課本 P.103《活動時間表》，<strong>401 班</strong>是在什麼時段去「乳牛區（每人一瓶鮮奶）」？</div>
+        </div>
         <div class="options-grid cols-2">
-          <button class="opt-btn" onclick="checkMcq('q2_2', this, false, '🐶 波波提示：12:00～13:00 兩班都是在「園區餐廳用餐」喔！再往下看兩列！')">
-            🅰️ 12:00～13:00
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q2_2', this, false, '🐶 波波提示：差一點點！13:00～14:00 去乳牛區喝鮮奶的是「402 班」，401 班那時候正在教育中心玩機智問答喔！')">
-            🅱️ 13:00～14:00
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q2_2', this, true, '🎉 太棒了！（+10 寶石）401 班是在 14:00～15:00 去乳牛區喝鮮奶（每人一瓶）！', 10)">
-            🅲️ 14:00～15:00
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q2_2', this, false, '🐶 波波提示：15:00～15:20 是兩班一起到牛牛廣場集合拍團體照的時間喔！')">
-            🅳️ 15:00～15:20
-          </button>
+          <button class="opt-btn" onclick="checkMcq('q2_2', this, false, '🐶 波波提示：12:00～13:00 兩班都是在「園區餐廳用餐」喔！再往下看兩列！')">🅰️ 12:00～13:00</button>
+          <button class="opt-btn" onclick="checkMcq('q2_2', this, false, '🐶 波波提示：差一點點！13:00～14:00 去乳牛區喝鮮奶的是「402 班」，401 班那時候正在教育中心玩機智問答喔！')">🅱️ 13:00～14:00</button>
+          <button class="opt-btn" onclick="checkMcq('q2_2', this, true, '🎉 太棒了！（+10 徽章）401 班是在 14:00～15:00 去乳牛區喝鮮奶（每人一瓶）！', 10)">🅲️ 14:00～15:00</button>
+          <button class="opt-btn" onclick="checkMcq('q2_2', this, false, '🐶 波波提示：15:00～15:20 是兩班一起到牛牛廣場集合拍團體照的時間喔！')">🅳️ 15:00～15:20</button>
         </div>
-        <div class="feedback-msg"></div>
+        <div class="feedback-box"></div>
       </div>
 
-      <!-- Q2-3 (10分) 密碼鎖：時間計算 -->
-      <div class="q-block" id="q2_3">
-        <div class="q-title">🔒 第 6 題（10分）【時間密碼鎖】：看課本 P.103《活動時間表》最下面兩列，下午在「牛牛廣場集合（拍團體照）」總共安排了幾分鐘？</div>
+      <!-- Q2-3 -->
+      <div class="quest-card" id="q2_3">
+        <div class="q-header">
+          <span class="q-num">第 6 題</span>
+          <div class="q-text">【時間密碼鎖】看課本 P.103《活動時間表》倒數第二列，下午在「牛牛廣場集合（拍團體照）」總共安排了幾分鐘？</div>
+        </div>
         <div class="lock-row">
           <span>📸 拍團體照時間（15:00～15:20）：</span>
-          <input type="number" class="pin-input" id="pinPhoto" placeholder="輸入數字">
+          <input type="number" class="pin-input" id="pinPhoto" placeholder="數字">
           <span>分鐘</span>
-          <button class="btn yellow" onclick="checkPin('q2_3', 'pinPhoto', 20, '🎉 咔嚓！密碼鎖打開了！（+10 寶石）15:00 到 15:20，剛好是 20 分鐘！拍完照 15:20 就要搭車返校囉！', '🐶 波波提示：請看課本 P.103《活動時間表》倒數第二列「牛牛廣場集合（拍團體照）」，從 15:00 到 15:20 經過了幾分鐘呢？', 10)">🔑 解鎖</button>
+          <button class="btn sun" onclick="checkPin('q2_3', 'pinPhoto', 20, this, '🎉 咔嚓！密碼鎖打開了！（+10 徽章）15:00 到 15:20，剛好是 20 分鐘！拍完照 15:20 就要搭車返校囉！', '🐶 波波提示：請看課本 P.103《活動時間表》倒數第二列「牛牛廣場集合（拍團體照）」，從 15:00 到 15:20 經過了幾分鐘呢？', 10)">🔑 解鎖</button>
         </div>
-        <div class="feedback-msg"></div>
+        <div class="feedback-box"></div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; margin-top:16px; flex-wrap:wrap; gap:10px;">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
         <button class="btn" onclick="goScreen(1)">⬅️ 回第一關</button>
-        <button class="btn mint lg" onclick="goScreen(3)">前往第三關：看圖文走路線 ➡️</button>
+        <button class="btn grass lg" onclick="goScreen(3)">前往第三關：看圖文走路線 ➡️</button>
       </div>
     </section>
 
     <!-- ==================== Screen 3: 第三關 看圖文走路線 ==================== -->
     <section class="screen" id="screen3">
-      <div class="mascot-box" style="background:var(--mint-light);">
-        <div class="mascot-icon">🗺️</div>
-        <div class="mascot-text">
-          <span class="book-cue">📖 請看課本 P.102「(三) 看圖文」＆ P.103 附件二《幸福牧場園區路線圖》</span><br>
-          <strong>長頸鹿館長阿高：</strong>「第三關要考驗你的看地圖功力！請仔細觀察課本 P.103 右下角的《幸福牧場園區路線圖》，<strong>先看清楚右上角的線條圖例</strong>，再跟著箭頭走喔！」
+      <div class="guide-banner grass">
+        <div class="guide-avatar" style="font-size:38px;">🐄</div>
+        <div>
+          <span class="book-pill">📖 請看課本 P.102「(三) 看圖文」＆ P.103 附件二《幸福牧場園區路線圖》</span>
+          <div class="guide-speech">
+            <strong>牧場乳牛阿花：</strong>「哞～第三關要考驗你的看地圖功力！請仔細看課本 P.103 右下角的《幸福牧場園區路線圖》，<strong>先認清右上角的線條圖例</strong>，再跟著箭頭走喔！」
+          </div>
         </div>
       </div>
 
-      <!-- Q3-1 (10分) -->
-      <div class="q-block" id="q3_1">
-        <div class="q-title">🔎 第 7 題（10分）：觀察課本 P.103 附件二《幸福牧場園區路線圖》右上方的圖例，哪一種線條箭頭代表 <strong>402 班</strong> 的參觀路線？</div>
+      <!-- Q3-1 -->
+      <div class="quest-card" id="q3_1">
+        <div class="q-header">
+          <span class="q-num">第 7 題</span>
+          <div class="q-text">觀察課本 P.103 附件二《幸福牧場園區路線圖》右上方的圖例，哪一種線條箭頭代表 <strong>402 班</strong> 的參觀路線？</div>
+        </div>
         <div class="options-grid cols-2">
-          <button class="opt-btn" onclick="checkMcq('q3_1', this, false, '🦒 阿高提示：再靠近看課本 P.103 附件二地圖標題右邊喔！藍色實線箭頭上面寫的是「401班」！')">
-            🅰️ 藍色實線箭頭（─────▶）
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q3_1', this, true, '🎉 觀察入微！（+10 寶石）圖例上清楚標示：401班是實線箭頭，402班是「虛線箭頭（- - - - ▶）」！', 10)">
-            🅱️ 紅色虛線箭頭（- - - - ▶）
-          </button>
+          <button class="opt-btn" onclick="checkMcq('q3_1', this, false, '🐄 阿花提示：再靠近看課本 P.103 附件二地圖標題右邊喔！藍色實線箭頭上面寫的是「401班」！')">🅰️ 藍色實線箭頭（─────▶）</button>
+          <button class="opt-btn" onclick="checkMcq('q3_1', this, true, '🎉 觀察入微！（+10 徽章）圖例上清楚標示：401班是實線箭頭，402班是「虛線箭頭（- - - - ▶）」！', 10)">🅱️ 紅色虛線箭頭（- - - - ▶）</button>
         </div>
-        <div class="feedback-msg"></div>
+        <div class="feedback-box"></div>
       </div>
 
-      <!-- Q3-2 (10分) -->
-      <div class="q-block" id="q3_2">
-        <div class="q-title">🍽️ 第 8 題（10分）：<strong>401 班</strong>剛在「<strong>園區餐廳</strong>」吃完美味的午餐，請跟著課本 P.103 地圖上的<strong>實線箭頭（401班）</strong>走，他們下一站會先到達哪裡？</div>
+      <!-- Q3-2 -->
+      <div class="quest-card" id="q3_2">
+        <div class="q-header">
+          <span class="q-num">第 8 題</span>
+          <div class="q-text"><strong>401 班</strong>剛在「<strong>園區餐廳</strong>」吃完美味的午餐，請跟著課本 P.103 地圖上的<strong>實線箭頭（401班）</strong>走，他們下一站會先到達哪裡？</div>
+        </div>
         <div class="options-grid cols-2">
-          <button class="opt-btn" onclick="checkMcq('q3_2', this, false, '🦒 阿高提示：鳥園是早上剛進牧場時去的喔！現在從「園區餐廳」出發，順著實線箭頭往右邊看！')">
-            🅰️ 鳥園
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q3_2', this, true, '🎉 帶路成功！（+10 寶石）從園區餐廳順著 401 班的實線箭頭往右走，就會到達「教育中心」！', 10)">
-            🅱️ 教育中心
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q3_2', this, false, '🦒 阿高提示：從園區餐廳往右下角指到「乳牛區」的是虛線箭頭（402班）喔！401 班要看實線箭頭！')">
-            🅲️ 乳牛區
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q3_2', this, false, '🦒 阿高提示：牛牛廣場是最後一站拍團體照的地方喔！再順著餐廳右邊的實線箭頭找找看！')">
-            🅳️ 牛牛廣場
-          </button>
+          <button class="opt-btn" onclick="checkMcq('q3_2', this, false, '🐄 阿花提示：鳥園是早上剛進牧場時去的喔！現在從「園區餐廳」出發，順著實線箭頭往右邊看！')">🅰️ 鳥園</button>
+          <button class="opt-btn" onclick="checkMcq('q3_2', this, true, '🎉 帶路成功！（+10 徽章）從園區餐廳順著 401 班的實線箭頭往右走，就會到達「教育中心」！', 10)">🅱️ 教育中心</button>
+          <button class="opt-btn" onclick="checkMcq('q3_2', this, false, '🐄 阿花提示：從園區餐廳往右下角指到「乳牛區」的是虛線箭頭（402班）喔！401 班要看實線箭頭！')">🅲️ 乳牛區</button>
+          <button class="opt-btn" onclick="checkMcq('q3_2', this, false, '🐄 阿花提示：牛牛廣場是最後一站拍團體照的地方喔！再順著餐廳右邊的實線箭頭找找看！')">🅳️ 牛牛廣場</button>
         </div>
-        <div class="feedback-msg"></div>
+        <div class="feedback-box"></div>
       </div>
 
-      <!-- Q3-3 (10分) -->
-      <div class="q-block" id="q3_3">
-        <div class="q-title">🐄 第 9 題（10分）：換追蹤 <strong>402 班（虛線箭頭）</strong>！請看課本 P.103 附件二地圖，402 班從「<strong>園區餐廳</strong>」吃完午餐後，依序會經過哪三個地點？</div>
+      <!-- Q3-3 -->
+      <div class="quest-card" id="q3_3">
+        <div class="q-header">
+          <span class="q-num">第 9 題</span>
+          <div class="q-text">換追蹤 <strong>402 班（虛線箭頭）</strong>！請看課本 P.103 附件二地圖，402 班從「<strong>園區餐廳</strong>」吃完午餐後，依序會經過哪三個地點？</div>
+        </div>
         <div class="options-grid">
-          <button class="opt-btn" onclick="checkMcq('q3_3', this, false, '🦒 阿高提示：「教育中心 ➔ 乳牛區 ➔ 牛牛廣場」是 401 班（實線箭頭）的下午路線喔！402 班要看虛線箭頭！')">
-            🅰️ 教育中心 ➔ 乳牛區 ➔ 牛牛廣場
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q3_3', this, true, '🎉 完全正確！（+10 寶石）402 班吃完午餐後，順著虛線箭頭依序會去：乳牛區 ➔ 教育中心 ➔ 牛牛廣場！', 10)">
-            🅱️ 乳牛區 ➔ 教育中心 ➔ 牛牛廣場
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q3_3', this, false, '🦒 阿高提示：可愛動物區和鳥園是早上的行程喔！請從「園區餐廳」往右邊追蹤虛線箭頭！')">
-            🅲️ 可愛動物區 ➔ 鳥園 ➔ 牛牛廣場
-          </button>
+          <button class="opt-btn" onclick="checkMcq('q3_3', this, false, '🐄 阿花提示：「教育中心 ➔ 乳牛區 ➔ 牛牛廣場」是 401 班（實線箭頭）的下午路線喔！402 班要看虛線箭頭！')">🅰️ 教育中心 ➔ 乳牛區 ➔ 牛牛廣場</button>
+          <button class="opt-btn" onclick="checkMcq('q3_3', this, true, '🎉 完全正確！（+10 徽章）402 班吃完午餐後，順著虛線箭頭依序會去：乳牛區 ➔ 教育中心 ➔ 牛牛廣場！', 10)">🅱️ 乳牛區 ➔ 教育中心 ➔ 牛牛廣場</button>
+          <button class="opt-btn" onclick="checkMcq('q3_3', this, false, '🐄 阿花提示：可愛動物區和鳥園是早上的行程喔！請從「園區餐廳」往右邊追蹤虛線箭頭！')">🅲️ 可愛動物區 ➔ 鳥園 ➔ 牛牛廣場</button>
         </div>
-        <div class="feedback-msg"></div>
+        <div class="feedback-box"></div>
       </div>
 
-      <div style="display:flex; justify-content:space-between; margin-top:16px; flex-wrap:wrap; gap:10px;">
+      <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;">
         <button class="btn" onclick="goScreen(2)">⬅️ 回第二關</button>
-        <button class="btn coral lg" onclick="goScreen(4)">挑戰最終魔王關：跨圖表神探破案 🔥</button>
+        <button class="btn coral lg" onclick="goScreen(4)">挑戰最終魔王關：跨圖表破案 🔥</button>
       </div>
     </section>
 
-    <!-- ==================== Screen 4: 最終魔王關 跨圖表神探破案 ==================== -->
+    <!-- ==================== Screen 4: 魔王關 跨圖表神探破案 ==================== -->
     <section class="screen" id="screen4">
-      <div class="mascot-box" style="background:var(--coral-light);">
-        <div class="mascot-icon">🏆</div>
-        <div class="mascot-text">
-          <span class="book-cue">🔥 終極挑戰：同時運用「通知單＋附件一＋附件二」！</span><br>
-          <strong>喵汪探險隊全體：</strong>「這最後一題價值 <strong>10 顆寶石</strong>！需要把課本 P.103 上的<strong>行程說明、活動時間表、園區路線圖</strong>合在一起思考才能破案喔！」
+      <div class="guide-banner coral">
+        <div class="guide-avatar" style="font-size:38px;">🏆</div>
+        <div>
+          <span class="book-pill">🔥 終極魔王關：同時運用「通知單＋附件一＋附件二」！</span>
+          <div class="guide-speech">
+            <strong>幸福牧場全體動物：</strong>「最後這道大魔王題需要同時翻看課本 P.103 的<strong>活動時間表</strong>和<strong>園區路線圖</strong>才能破案喔！加油！」
+          </div>
         </div>
       </div>
 
-      <!-- Q4-1 (10分) 終極綜合推理 -->
-      <div class="q-block" id="q4_1">
-        <div class="q-title">🕵️ 第 10 題（10分）【跨圖表神探破案】：<br>
-          小華是 <strong>401 班</strong>的同學，在 <strong>12 月 5 日下午 1:30（13:30）</strong>時，他剛聽完一場有趣的「機智問答」題目，突然肚子痛想去上廁所。<br>
-          請問：小華<strong>現在人正在哪裡</strong>？而且等一下 <strong>14:00</strong> 他要往地圖的哪個方向（上／下）走到「乳牛區」喝鮮奶？
+      <!-- Q4-1 -->
+      <div class="quest-card" id="q4_1">
+        <div class="q-header">
+          <span class="q-num">第 10 題</span>
+          <div class="q-text">
+            【跨圖表神探破案】小華是 <strong>401 班</strong>的同學，在 <strong>12 月 5 日下午 1:30（13:30）</strong>時，他剛聽完一場有趣的「機智問答」題目，突然想先看好下一站的路線。<br>
+            請問：小華<strong>現在人正在哪裡</strong>？而且等一下 <strong>14:00</strong> 他要順著實線箭頭往地圖的哪個方向走到「乳牛區」喝鮮奶？
+          </div>
         </div>
         <div class="options-grid">
-          <button class="opt-btn" onclick="checkMcq('q4_1', this, false, '🐶 波波提示：先查附件一《活動時間表》：401班在 13:00～14:00 是在「教育中心（機智問答）」喔！不是在鳥園！')">
-            🅰️ 現在在「鳥園」；等一下往右上方走到乳牛區
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q4_1', this, true, '🎉 破案大成功！（+10 寶石）太強啦！你同時查了時間表（401班 13:00–14:00 在教育中心進行機智問答）又看了地圖（從教育中心順著實線箭頭往下走就是乳牛區）！', 10)">
-            🅱️ 現在在「教育中心」；等一下順著實線箭頭往「下方」走到乳牛區
-          </button>
-          <button class="opt-btn" onclick="checkMcq('q4_1', this, false, '🐶 波波提示：13:00～14:00 在乳牛區的是 402 班喔！題目說小華是 401 班，而且正在參加「機智問答」！')">
-            🅲️ 現在在「乳牛區」；等一下順著虛線箭頭往「上方」走到教育中心
-          </button>
+          <button class="opt-btn" onclick="checkMcq('q4_1', this, false, '🐶 波波提示：先查附件一《活動時間表》：401班在 13:00～14:00 是在「教育中心（機智問答）」喔！不是在鳥園！')">🅰️ 現在在「鳥園」；等一下往右上方走到乳牛區</button>
+          <button class="opt-btn" onclick="checkMcq('q4_1', this, true, '🎉 破案大成功！（+10 徽章）你同時查了時間表（401班 13:00–14:00 在教育中心進行機智問答）又看了地圖（從教育中心順著實線箭頭往下走就是乳牛區）！', 10)">🅱️ 現在在「教育中心」；等一下順著實線箭頭往「下方」走到乳牛區</button>
+          <button class="opt-btn" onclick="checkMcq('q4_1', this, false, '🐶 波波提示：13:00～14:00 在乳牛區的是 402 班喔！題目說小華是 401 班，而且正在參加「機智問答」！')">🅲️ 現在在「乳牛區」；等一下順著虛線箭頭往「上方」走到教育中心</button>
         </div>
-        <div class="feedback-msg"></div>
+        <div class="feedback-box"></div>
       </div>
 
       <div style="text-align:center; margin-top:24px;">
-        <button class="btn yellow lg" onclick="showCertificate()">🏆 任務完成！領取我的幸福牧場破關證書 ✨</button>
+        <button class="btn sun lg" onclick="showCertificate()">🏆 任務完成！領取我的幸福牧場榮譽證書 ✨</button>
       </div>
     </section>
 
     <!-- ==================== Screen 5: 榮譽破關證書 ==================== -->
     <section class="screen" id="screen5">
-      <div class="kawaii-card yellow" style="text-align:center; padding:32px 24px; border-width:4px;">
-        <div style="font-size:66px;">🏆 🐶 🐄 🌟</div>
-        <div class="badge-pill" style="font-size:17px; margin:8px 0;">康軒四上國語・學習地圖三（P.102–103）</div>
-        <h2 style="font-size:clamp(28px, 4vw, 44px); font-weight:900; margin:10px 0;">
+      <div class="diploma-card">
+        <div style="font-size:60px; margin-bottom:4px;">🏆 🐄 🌸 🎖️</div>
+        <span class="ribbon-tag" style="font-size:16px; padding:6px 18px;">康軒四上國語・學習地圖三（P.102–103）</span>
+        <h2 style="font-size:clamp(28px, 4vw, 42px); font-weight:900; margin:12px 0; color:var(--wood-dark);">
           幸福牧場小神探・榮譽破關證書
         </h2>
-        <div style="background:#fff; border:3.5px solid var(--ink); border-radius:22px; padding:22px; max-width:660px; margin:16px auto; box-shadow:var(--shadow-sm);">
-          <p style="font-size:24px; font-weight:900; color:var(--ink);">
-            恭喜小探險家：<span id="certPlayer" class="hl-pink">四年級小神探</span>
+        <div style="background:#fff; border:3px solid var(--wood-dark); border-radius:22px; padding:22px; max-width:660px; margin:16px auto; box-shadow:0 5px 0 rgba(92,58,33,0.14);">
+          <p style="font-size:23px; font-weight:900; color:var(--wood-dark);">
+            恭喜小探險家：<span id="certPlayer" style="background:linear-gradient(transparent 55%, #FFE066 55%); padding:0 6px;">四年級小神探</span>
           </p>
-          <p style="font-size:34px; font-weight:900; color:#D9480F; margin:12px 0;">
-            ⭐ 獲得寶石總分：<span id="certScore">100</span> / 100 分
+          <p style="font-size:34px; font-weight:900; color:var(--coral); margin:12px 0;">
+            ⭐ 獲得牧場徽章：<span id="certScore">100</span> / 100 分
           </p>
-          <div id="syncStatus" style="display:inline-block; background:#E7F5FF; border:2.5px solid var(--ink); border-radius:999px; padding:6px 16px; font-size:16px; font-weight:900; color:#1971C2; margin-bottom:12px;">
+          <div id="syncStatus" style="display:inline-block; background:#EBF6FF; border:2.5px solid var(--wood-dark); border-radius:999px; padding:6px 18px; font-size:16px; font-weight:900; color:#1971C2; margin-bottom:12px;">
             ☁️ 正在自動傳送成績給老師...
           </div>
-          <p style="font-size:18px; font-weight:800; color:var(--ink-soft); line-height:1.6;">
+          <p style="font-size:17px; font-weight:800; color:var(--ink-soft); line-height:1.6;">
             已熟練運用課本 P.102–103 的三大非連續文本閱讀法：<br>
             <strong>「🏷️ 讀標題」×「📋 讀表格」×「🗺️ 看圖文」</strong>！
           </p>
-          <div id="certSummary" style="margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:6px; font-size:13px; font-weight:800;"></div>
-          <p style="font-size:14px; font-weight:700; color:#888; margin-top:10px;" id="certTime"></p>
+          <div id="certSummary" style="margin-top:14px; display:grid; grid-template-columns:repeat(auto-fit, minmax(112px, 1fr)); gap:6px; font-size:13px; font-weight:800;"></div>
+          <p style="font-size:14px; font-weight:700; color:#888; margin-top:12px;" id="certTime"></p>
         </div>
 
-        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
-          <button class="btn mint lg" onclick="openModal('noteModal')">📖 打開課本重點筆記卡</button>
+        <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:18px;">
+          <button class="btn grass lg" onclick="openModal('noteModal')">📖 打開課本重點筆記卡</button>
           <button class="btn sky" onclick="submitToGoogleSheet(true)">☁️ 手動重新傳送成績</button>
           <button class="btn" onclick="goScreen(1)">🔄 回去檢查題目</button>
         </div>
@@ -822,17 +1039,13 @@
   <div class="modal-backdrop" id="noteModal" onclick="if(event.target===this) closeModal('noteModal')">
     <div class="modal-box">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
-        <h2 style="font-size:24px; font-weight:900;">📖 學習地圖三：非連續文本重點筆記卡（P.102–103）</h2>
+        <h2 style="font-size:23px; font-weight:900; color:var(--wood-dark);">📖 學習地圖三：非連續文本重點筆記卡（P.102–103）</h2>
         <button class="btn coral" onclick="closeModal('noteModal')">✖ 關閉</button>
       </div>
-
-      <div class="kawaii-card yellow" style="margin-bottom:14px;">
-        <h3 style="font-size:20px; font-weight:900; margin-bottom:6px;">💡 什麼是「非連續文本」？</h3>
-        <p style="font-size:17px; font-weight:800; line-height:1.5;">
-          以「<strong>文字</strong>」結合「<strong>🗺️地圖、📊圖形、📋表格</strong>」等形式呈現，有效傳遞訊息，讓我們更快發掘並整理重要資訊！
-        </p>
+      <div style="background:var(--sun-soft); border:2.5px solid var(--wood-dark); border-radius:18px; padding:14px 18px; margin-bottom:14px; font-size:17px; font-weight:800; line-height:1.5;">
+        💡 <strong>什麼是「非連續文本」？</strong><br>
+        以「<strong>文字</strong>」結合「<strong>🗺️地圖、📊圖形、📋表格</strong>」等形式呈現，有效傳遞訊息，讓我們更快發掘並整理重要資訊！
       </div>
-
       <table class="cute-table">
         <thead>
           <tr>
@@ -864,20 +1077,19 @@
 
   <!-- ==================== Modal 2: 專屬 QR Code 投影幕 ==================== -->
   <div class="modal-backdrop" id="qrModal" onclick="if(event.target===this) closeModal('qrModal')">
-    <div class="modal-box" style="max-width:540px; text-align:center;">
+    <div class="modal-box" style="max-width:520px; text-align:center;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h2 style="font-size:23px; font-weight:900;">📱 學生平板掃描 QR Code 立即闖關</h2>
+        <h2 style="font-size:22px; font-weight:900; color:var(--wood-dark);">📱 學生平板掃描 QR Code 立即闖關</h2>
         <button class="btn coral" onclick="closeModal('qrModal')">✖ 關閉</button>
       </div>
       <p style="font-size:17px; font-weight:800; color:var(--ink-soft); margin-bottom:14px;">
         請打開平板相機掃描下方 QR Code，並翻開國語課本第 102、103 頁！
       </p>
-      <div style="background:#fff; border:4px solid var(--ink); border-radius:24px; padding:18px; display:inline-block; box-shadow:var(--shadow-sm);">
-        <img id="qrImg" src="" alt="闖關網頁 QR Code" style="width:280px; height:280px; display:block;">
+      <div style="background:#fff; border:4px solid var(--wood-dark); border-radius:24px; padding:18px; display:inline-block; box-shadow:0 6px 0 var(--wood-dark);">
+        <img id="qrImg" src="" alt="闖關網頁 QR Code" style="width:270px; height:270px; display:block;">
       </div>
       <div style="margin-top:14px;">
         <input type="text" id="qrUrlInput" class="cute-input" style="width:100%; font-size:15px; text-align:center;" oninput="updateQrImage(this.value)">
-        <p style="font-size:13px; color:#666; margin-top:6px;">（上架 GitHub Pages 後會自動顯示該網址的專屬 QR Code！）</p>
       </div>
     </div>
   </div>
@@ -891,27 +1103,44 @@
     const solvedMap = {};
     const wrongPerQ = {};
 
+    function popConfetti(el) {
+      const rect = el ? el.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0, height: 0 };
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+      const colors = ['#E66855', '#FFD43B', '#7BB661', '#74C0FC', '#FF8787'];
+      for (let i = 0; i < 16; i++) {
+        const p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = cx + 'px';
+        p.style.top = cy + 'px';
+        p.style.background = colors[i % colors.length];
+        const angle = (Math.PI * 2 * i) / 16 + (Math.random() * 0.4);
+        const dist = 50 + Math.random() * 90;
+        p.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+        p.style.setProperty('--ty', Math.sin(angle) * dist - 30 + 'px');
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 1100);
+      }
+    }
+
     function recordWrong(key) {
       if (solvedMap[key]) return;
       wrongPerQ[key] = (wrongPerQ[key] || 0) + 1;
       totalWrongCount++;
     }
 
-    function addScore(key, pts) {
+    function addScore(key, pts, el) {
       if (solvedMap[key]) return;
       const w = wrongPerQ[key] || 0;
       solvedMap[key] = w === 0 ? "⭕一次答對" : `⚠️答錯${w}次後答對`;
       totalScore = Math.min(100, totalScore + pts);
       document.getElementById('scoreDisplay').textContent = totalScore;
+      popConfetti(el);
     }
 
     function goScreen(idx) {
-      document.querySelectorAll('.screen').forEach((s, i) => {
-        s.classList.toggle('active', i === idx);
-      });
-      document.querySelectorAll('.level-tab').forEach((t, i) => {
-        t.classList.toggle('active', i === idx);
-      });
+      document.querySelectorAll('.screen').forEach((s, i) => s.classList.toggle('active', i === idx));
+      document.querySelectorAll('.trail-step').forEach((t, i) => t.classList.toggle('active', i === idx));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -922,22 +1151,21 @@
 
     function checkMcq(blockId, btnEl, isCorrect, msg, pts = 10) {
       const block = document.getElementById(blockId);
-      const fb = block.querySelector('.feedback-msg');
+      const fb = block.querySelector('.feedback-box');
       fb.textContent = msg;
-      fb.className = 'feedback-msg show ' + (isCorrect ? 'good' : 'hint');
-
+      fb.className = 'feedback-box show ' + (isCorrect ? 'good' : 'hint');
       if (isCorrect) {
         block.querySelectorAll('.opt-btn').forEach(b => b.classList.remove('wrong'));
         btnEl.classList.add('correct');
-        addScore(blockId, pts);
+        addScore(blockId, pts, btnEl);
       } else {
         btnEl.classList.add('wrong');
         recordWrong(blockId);
       }
     }
 
-    function checkBag() {
-      const chips = document.querySelectorAll('#bagItems .item-chip');
+    function checkBag(btnEl) {
+      const chips = document.querySelectorAll('#bagItems .bag-chip');
       let allGood = true;
       let selectedCount = 0;
       chips.forEach(c => {
@@ -946,30 +1174,29 @@
         if (isSel) selectedCount++;
         if (isSel !== shouldSel) allGood = false;
       });
-
-      const fb = document.querySelector('#q1_3 .feedback-msg');
+      const fb = document.querySelector('#q1_3 .feedback-box');
       if (allGood) {
-        fb.textContent = '🎉 書包整理滿分！（+10 寶石）課本 P.103【注意事項】規定要帶：個人名牌、雨具、帽子、藥品、衛生紙、水，還有活動觀察記錄本！';
-        fb.className = 'feedback-msg show good';
-        addScore('q1_3', 10);
+        fb.textContent = '🎉 書包整理滿分！（+10 徽章）課本 P.103【注意事項】規定要帶：個人名牌、雨具、帽子、藥品、衛生紙、水，還有活動觀察記錄本！';
+        fb.className = 'feedback-box show good';
+        addScore('q1_3', 10, btnEl);
       } else {
         fb.textContent = `🐶 波波提示：你目前選了 ${selectedCount} 樣，裡面有漏選或多選喔！快對照課本 P.103【注意事項】第 2 點「攜帶物品」，電動遊戲機跟滑板車不能帶喔！`;
-        fb.className = 'feedback-msg show hint';
+        fb.className = 'feedback-box show hint';
         recordWrong('q1_3');
       }
     }
 
-    function checkPin(blockId, inputId, targetNum, goodMsg, hintMsg, pts = 10) {
+    function checkPin(blockId, inputId, targetNum, btnEl, goodMsg, hintMsg, pts = 10) {
       const block = document.getElementById(blockId);
       const val = parseInt(document.getElementById(inputId).value, 10);
-      const fb = block.querySelector('.feedback-msg');
+      const fb = block.querySelector('.feedback-box');
       if (val === targetNum) {
         fb.textContent = goodMsg;
-        fb.className = 'feedback-msg show good';
-        addScore(blockId, pts);
+        fb.className = 'feedback-box show good';
+        addScore(blockId, pts, btnEl);
       } else {
         fb.textContent = hintMsg;
-        fb.className = 'feedback-msg show hint';
+        fb.className = 'feedback-box show hint';
         recordWrong(blockId);
       }
     }
@@ -978,7 +1205,7 @@
       if (hasSubmitted && !forceResend) return;
       const statusEl = document.getElementById('syncStatus');
       statusEl.textContent = '☁️ 正在自動傳送成績給老師...';
-      statusEl.style.background = '#E7F5FF';
+      statusEl.style.background = '#EBF6FF';
       statusEl.style.color = '#1971C2';
 
       const payload = {
@@ -988,9 +1215,7 @@
         score: totalScore,
         wrongCount: totalWrongCount
       };
-      Q_KEYS.forEach(k => {
-        payload[k] = solvedMap[k] || "未作答";
-      });
+      Q_KEYS.forEach(k => { payload[k] = solvedMap[k] || "未作答"; });
 
       fetch(GOOGLE_SHEET_API, {
         method: "POST",
@@ -1001,13 +1226,13 @@
       .then(() => {
         hasSubmitted = true;
         statusEl.textContent = '✅ 成績已成功傳送到老師的 Google 試算表！';
-        statusEl.style.background = '#D3F9D8';
-        statusEl.style.color = '#1B4332';
+        statusEl.style.background = '#E2F7D5';
+        statusEl.style.color = '#245714';
       })
       .catch(() => {
         statusEl.textContent = '⚠️ 網路不穩未傳送成功，請點下方「手動重新傳送成績」按鈕！';
-        statusEl.style.background = '#FFE3E3';
-        statusEl.style.color = '#C92A2A';
+        statusEl.style.background = '#FFE5E0';
+        statusEl.style.color = '#A63426';
       });
     }
 
@@ -1016,18 +1241,15 @@
       const name = document.getElementById('studentName').value.trim();
       const team = document.getElementById('studentTeam').value;
       let display = `${team}・探險小神探`;
-      if (no || name) {
-        display = `${team} ${no ? no + '號 ' : ''}${name || ''}`;
-      }
+      if (no || name) display = `${team} ${no ? no + '號 ' : ''}${name || ''}`;
       document.getElementById('certPlayer').textContent = display;
       document.getElementById('certScore').textContent = totalScore;
 
-      // 顯示 10 題答題健檢小格
       const sumBox = document.getElementById('certSummary');
       sumBox.innerHTML = Q_KEYS.map((k, idx) => {
         const st = solvedMap[k] || "未作答";
-        const bg = st.startsWith("⭕") ? "#E6FCF5" : (st.startsWith("⚠️") ? "#FFF9DB" : "#F1F3F5");
-        return `<div style="background:${bg}; border:2px solid #3D312A; border-radius:10px; padding:4px 6px;">第${idx+1}題<br>${st}</div>`;
+        const bg = st.startsWith("⭕") ? "#EBF9E0" : (st.startsWith("⚠️") ? "#FFF9DB" : "#F1F3F5");
+        return `<div style="background:${bg}; border:2px solid #5C3A21; border-radius:10px; padding:5px 6px;">第${idx+1}題<br>${st}</div>`;
       }).join("");
 
       const now = new Date();
@@ -1036,30 +1258,24 @@
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById('screen5').classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
-
+      popConfetti();
       submitToGoogleSheet(false);
     }
 
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
 
     function openQrModal() {
       const currentUrl = window.location.href.startsWith('http')
         ? window.location.href
-        : 'https://在此貼上您的GitHub-Pages網址';
-      const input = document.getElementById('qrUrlInput');
-      input.value = currentUrl;
+        : 'https://s8504015-pixel.github.io/chinesep102103/';
+      document.getElementById('qrUrlInput').value = currentUrl;
       updateQrImage(currentUrl);
       openModal('qrModal');
     }
 
     function updateQrImage(url) {
-      const encoded = encodeURIComponent(url.trim() || 'https://github.com');
+      const encoded = encodeURIComponent(url.trim() || 'https://s8504015-pixel.github.io/chinesep102103/');
       document.getElementById('qrImg').src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=10&data=${encoded}`;
     }
   </script>
