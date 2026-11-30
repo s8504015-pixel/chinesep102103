@@ -791,22 +791,27 @@
         <h2 style="font-size:clamp(28px, 4vw, 44px); font-weight:900; margin:10px 0;">
           幸福牧場小神探・榮譽破關證書
         </h2>
-        <div style="background:#fff; border:3.5px solid var(--ink); border-radius:22px; padding:22px; max-width:620px; margin:16px auto; box-shadow:var(--shadow-sm);">
+        <div style="background:#fff; border:3.5px solid var(--ink); border-radius:22px; padding:22px; max-width:660px; margin:16px auto; box-shadow:var(--shadow-sm);">
           <p style="font-size:24px; font-weight:900; color:var(--ink);">
             恭喜小探險家：<span id="certPlayer" class="hl-pink">四年級小神探</span>
           </p>
           <p style="font-size:34px; font-weight:900; color:#D9480F; margin:12px 0;">
             ⭐ 獲得寶石總分：<span id="certScore">100</span> / 100 分
           </p>
+          <div id="syncStatus" style="display:inline-block; background:#E7F5FF; border:2.5px solid var(--ink); border-radius:999px; padding:6px 16px; font-size:16px; font-weight:900; color:#1971C2; margin-bottom:12px;">
+            ☁️ 正在自動傳送成績給老師...
+          </div>
           <p style="font-size:18px; font-weight:800; color:var(--ink-soft); line-height:1.6;">
             已熟練運用課本 P.102–103 的三大非連續文本閱讀法：<br>
             <strong>「🏷️ 讀標題」×「📋 讀表格」×「🗺️ 看圖文」</strong>！
           </p>
+          <div id="certSummary" style="margin-top:12px; display:grid; grid-template-columns:repeat(auto-fit, minmax(110px, 1fr)); gap:6px; font-size:13px; font-weight:800;"></div>
           <p style="font-size:14px; font-weight:700; color:#888; margin-top:10px;" id="certTime"></p>
         </div>
 
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:16px;">
           <button class="btn mint lg" onclick="openModal('noteModal')">📖 打開課本重點筆記卡</button>
+          <button class="btn sky" onclick="submitToGoogleSheet(true)">☁️ 手動重新傳送成績</button>
           <button class="btn" onclick="goScreen(1)">🔄 回去檢查題目</button>
         </div>
       </div>
@@ -878,12 +883,24 @@
   </div>
 
   <script>
+    const GOOGLE_SHEET_API = "https://script.google.com/macros/s/AKfycbxr_KPM4idUM_UpAEhPQMZ5EU3adOsT2ihcG3USShEId6kuZZEk5Rx-MIb4I3G5C-93Cw/exec";
+    const Q_KEYS = ["q1_1", "q1_2", "q1_3", "q2_1", "q2_2", "q2_3", "q3_1", "q3_2", "q3_3", "q4_1"];
     let totalScore = 0;
+    let totalWrongCount = 0;
+    let hasSubmitted = false;
     const solvedMap = {};
+    const wrongPerQ = {};
+
+    function recordWrong(key) {
+      if (solvedMap[key]) return;
+      wrongPerQ[key] = (wrongPerQ[key] || 0) + 1;
+      totalWrongCount++;
+    }
 
     function addScore(key, pts) {
       if (solvedMap[key]) return;
-      solvedMap[key] = true;
+      const w = wrongPerQ[key] || 0;
+      solvedMap[key] = w === 0 ? "⭕一次答對" : `⚠️答錯${w}次後答對`;
       totalScore = Math.min(100, totalScore + pts);
       document.getElementById('scoreDisplay').textContent = totalScore;
     }
@@ -915,6 +932,7 @@
         addScore(blockId, pts);
       } else {
         btnEl.classList.add('wrong');
+        recordWrong(blockId);
       }
     }
 
@@ -937,6 +955,7 @@
       } else {
         fb.textContent = `🐶 波波提示：你目前選了 ${selectedCount} 樣，裡面有漏選或多選喔！快對照課本 P.103【注意事項】第 2 點「攜帶物品」，電動遊戲機跟滑板車不能帶喔！`;
         fb.className = 'feedback-msg show hint';
+        recordWrong('q1_3');
       }
     }
 
@@ -951,7 +970,45 @@
       } else {
         fb.textContent = hintMsg;
         fb.className = 'feedback-msg show hint';
+        recordWrong(blockId);
       }
+    }
+
+    function submitToGoogleSheet(forceResend = false) {
+      if (hasSubmitted && !forceResend) return;
+      const statusEl = document.getElementById('syncStatus');
+      statusEl.textContent = '☁️ 正在自動傳送成績給老師...';
+      statusEl.style.background = '#E7F5FF';
+      statusEl.style.color = '#1971C2';
+
+      const payload = {
+        team: document.getElementById('studentTeam').value,
+        no: document.getElementById('studentNo').value.trim() || "未填",
+        name: document.getElementById('studentName').value.trim() || "匿名小探險家",
+        score: totalScore,
+        wrongCount: totalWrongCount
+      };
+      Q_KEYS.forEach(k => {
+        payload[k] = solvedMap[k] || "未作答";
+      });
+
+      fetch(GOOGLE_SHEET_API, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      })
+      .then(() => {
+        hasSubmitted = true;
+        statusEl.textContent = '✅ 成績已成功傳送到老師的 Google 試算表！';
+        statusEl.style.background = '#D3F9D8';
+        statusEl.style.color = '#1B4332';
+      })
+      .catch(() => {
+        statusEl.textContent = '⚠️ 網路不穩未傳送成功，請點下方「手動重新傳送成績」按鈕！';
+        statusEl.style.background = '#FFE3E3';
+        statusEl.style.color = '#C92A2A';
+      });
     }
 
     function showCertificate() {
@@ -964,12 +1021,23 @@
       }
       document.getElementById('certPlayer').textContent = display;
       document.getElementById('certScore').textContent = totalScore;
+
+      // 顯示 10 題答題健檢小格
+      const sumBox = document.getElementById('certSummary');
+      sumBox.innerHTML = Q_KEYS.map((k, idx) => {
+        const st = solvedMap[k] || "未作答";
+        const bg = st.startsWith("⭕") ? "#E6FCF5" : (st.startsWith("⚠️") ? "#FFF9DB" : "#F1F3F5");
+        return `<div style="background:${bg}; border:2px solid #3D312A; border-radius:10px; padding:4px 6px;">第${idx+1}題<br>${st}</div>`;
+      }).join("");
+
       const now = new Date();
-      document.getElementById('certTime').textContent = `過關時間：${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+      document.getElementById('certTime').textContent = `過關時間：${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}（總答錯次數：${totalWrongCount} 次）`;
 
       document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
       document.getElementById('screen5').classList.add('active');
       window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      submitToGoogleSheet(false);
     }
 
     function openModal(id) {
