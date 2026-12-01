@@ -1028,8 +1028,12 @@
 
         <div style="display:flex; gap:12px; justify-content:center; flex-wrap:wrap; margin-top:18px;">
           <button class="btn grass lg" onclick="openModal('noteModal')">📖 打開課本重點筆記卡</button>
-          <button class="btn sky" onclick="submitToGoogleSheet(true)">☁️ 手動重新傳送成績</button>
-          <button class="btn" onclick="goScreen(1)">🔄 回去檢查題目</button>
+          <button class="btn sky" id="retrySyncBtn" style="display:none;" onclick="submitToGoogleSheet(true)">☁️ 網路斷線，點我重傳成績</button>
+        </div>
+        <div style="margin-top:18px;">
+          <button onclick="teacherUnlock()" style="background:none; border:none; color:#9E8672; font-size:13px; font-weight:700; cursor:pointer; text-decoration:underline; font-family:inherit;">
+            🔑 老師專用：換下一位同學作答（解鎖本機紀錄）
+          </button>
         </div>
       </div>
     </section>
@@ -1096,10 +1100,13 @@
 
   <script>
     const GOOGLE_SHEET_API = "https://script.google.com/macros/s/AKfycbxr_KPM4idUM_UpAEhPQMZ5EU3adOsT2ihcG3USShEId6kuZZEk5Rx-MIb4I3G5C-93Cw/exec";
+    const STORAGE_KEY = "chinesep102103_locked_record_v1";
+    const TEACHER_PIN = "102103";
     const Q_KEYS = ["q1_1", "q1_2", "q1_3", "q2_1", "q2_2", "q2_3", "q3_1", "q3_2", "q3_3", "q4_1"];
     let totalScore = 0;
     let totalWrongCount = 0;
     let hasSubmitted = false;
+    let isLocked = false;
     const solvedMap = {};
     const wrongPerQ = {};
 
@@ -1124,13 +1131,13 @@
     }
 
     function recordWrong(key) {
-      if (solvedMap[key]) return;
+      if (solvedMap[key] || isLocked) return;
       wrongPerQ[key] = (wrongPerQ[key] || 0) + 1;
       totalWrongCount++;
     }
 
     function addScore(key, pts, el) {
-      if (solvedMap[key]) return;
+      if (solvedMap[key] || isLocked) return;
       const w = wrongPerQ[key] || 0;
       solvedMap[key] = w === 0 ? "⭕一次答對" : `⚠️答錯${w}次後答對`;
       totalScore = Math.min(100, totalScore + pts);
@@ -1139,17 +1146,29 @@
     }
 
     function goScreen(idx) {
+      if (isLocked) {
+        alert("🔒 你已經完成闖關並送出成績囉！每人限作答一次，不能重複修改喔！");
+        return;
+      }
       document.querySelectorAll('.screen').forEach((s, i) => s.classList.toggle('active', i === idx));
       document.querySelectorAll('.trail-step').forEach((t, i) => t.classList.toggle('active', i === idx));
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
     function startAdventure() {
+      if (isLocked) return;
+      const name = document.getElementById('studentName').value.trim();
+      const no = document.getElementById('studentNo').value.trim();
+      if (!no || !name) {
+        alert("🐶 波波提醒：請先輸入你的「座號」和「姓名」，老師才知道是你破關喔！");
+        return;
+      }
       document.getElementById('tab0').classList.add('done');
       goScreen(1);
     }
 
     function checkMcq(blockId, btnEl, isCorrect, msg, pts = 10) {
+      if (isLocked) return;
       const block = document.getElementById(blockId);
       const fb = block.querySelector('.feedback-box');
       fb.textContent = msg;
@@ -1165,6 +1184,7 @@
     }
 
     function checkBag(btnEl) {
+      if (isLocked) return;
       const chips = document.querySelectorAll('#bagItems .bag-chip');
       let allGood = true;
       let selectedCount = 0;
@@ -1187,6 +1207,7 @@
     }
 
     function checkPin(blockId, inputId, targetNum, btnEl, goodMsg, hintMsg, pts = 10) {
+      if (isLocked) return;
       const block = document.getElementById(blockId);
       const val = parseInt(document.getElementById(inputId).value, 10);
       const fb = block.querySelector('.feedback-box');
@@ -1201,21 +1222,24 @@
       }
     }
 
-    function submitToGoogleSheet(forceResend = false) {
+    function submitToGoogleSheet(forceResend = false, customPayload = null) {
       if (hasSubmitted && !forceResend) return;
       const statusEl = document.getElementById('syncStatus');
+      const retryBtn = document.getElementById('retrySyncBtn');
       statusEl.textContent = '☁️ 正在自動傳送成績給老師...';
       statusEl.style.background = '#EBF6FF';
       statusEl.style.color = '#1971C2';
 
-      const payload = {
+      const payload = customPayload || {
         team: document.getElementById('studentTeam').value,
         no: document.getElementById('studentNo').value.trim() || "未填",
         name: document.getElementById('studentName').value.trim() || "匿名小探險家",
         score: totalScore,
         wrongCount: totalWrongCount
       };
-      Q_KEYS.forEach(k => { payload[k] = solvedMap[k] || "未作答"; });
+      if (!customPayload) {
+        Q_KEYS.forEach(k => { payload[k] = solvedMap[k] || "未作答"; });
+      }
 
       fetch(GOOGLE_SHEET_API, {
         method: "POST",
@@ -1225,42 +1249,107 @@
       })
       .then(() => {
         hasSubmitted = true;
-        statusEl.textContent = '✅ 成績已成功傳送到老師的 Google 試算表！';
+        statusEl.textContent = '✅ 成績已成功傳送並鎖定（每人限作答一次）！';
         statusEl.style.background = '#E2F7D5';
         statusEl.style.color = '#245714';
+        if (retryBtn) retryBtn.style.display = 'none';
       })
       .catch(() => {
-        statusEl.textContent = '⚠️ 網路不穩未傳送成功，請點下方「手動重新傳送成績」按鈕！';
+        statusEl.textContent = '⚠️ 網路不穩未傳送成功，請點下方「重傳成績」按鈕！';
         statusEl.style.background = '#FFE5E0';
         statusEl.style.color = '#A63426';
+        if (retryBtn) retryBtn.style.display = 'inline-flex';
       });
     }
 
+    function renderCertificateView(record) {
+      isLocked = true;
+      document.getElementById('scoreDisplay').textContent = record.score;
+      document.getElementById('certPlayer').textContent = record.displayPlayer;
+      document.getElementById('certScore').textContent = record.score;
+
+      const sumBox = document.getElementById('certSummary');
+      sumBox.innerHTML = Q_KEYS.map((k, idx) => {
+        const st = record.answers[k] || "未作答";
+        const bg = st.startsWith("⭕") ? "#EBF9E0" : (st.startsWith("⚠️") ? "#FFF9DB" : "#F1F3F5");
+        return `<div style="background:${bg}; border:2px solid #5C3A21; border-radius:10px; padding:5px 6px;">第${idx+1}題<br>${st}</div>`;
+      }).join("");
+
+      document.getElementById('certTime').textContent = `過關時間：${record.timeText}（總答錯次數：${record.wrongCount} 次）`;
+
+      document.querySelectorAll('.trail-step').forEach(t => {
+        t.classList.remove('active');
+        t.classList.add('done');
+      });
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById('screen5').classList.add('active');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     function showCertificate() {
+      if (isLocked) return;
+      const unanswered = Q_KEYS.filter(k => !solvedMap[k]).length;
+      if (unanswered > 0) {
+        const ok = confirm(`🐶 波波提醒：你還有 ${unanswered} 題還沒作答喔！\n確定現在就要交卷領證書嗎？（交卷後就會鎖定，不能再重寫囉！）`);
+        if (!ok) return;
+      }
+
       const no = document.getElementById('studentNo').value.trim();
       const name = document.getElementById('studentName').value.trim();
       const team = document.getElementById('studentTeam').value;
       let display = `${team}・探險小神探`;
       if (no || name) display = `${team} ${no ? no + '號 ' : ''}${name || ''}`;
-      document.getElementById('certPlayer').textContent = display;
-      document.getElementById('certScore').textContent = totalScore;
-
-      const sumBox = document.getElementById('certSummary');
-      sumBox.innerHTML = Q_KEYS.map((k, idx) => {
-        const st = solvedMap[k] || "未作答";
-        const bg = st.startsWith("⭕") ? "#EBF9E0" : (st.startsWith("⚠️") ? "#FFF9DB" : "#F1F3F5");
-        return `<div style="background:${bg}; border:2px solid #5C3A21; border-radius:10px; padding:5px 6px;">第${idx+1}題<br>${st}</div>`;
-      }).join("");
 
       const now = new Date();
-      document.getElementById('certTime').textContent = `過關時間：${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}（總答錯次數：${totalWrongCount} 次）`;
+      const timeText = `${now.getFullYear()}/${now.getMonth()+1}/${now.getDate()} ${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
 
-      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-      document.getElementById('screen5').classList.add('active');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const answersObj = {};
+      Q_KEYS.forEach(k => { answersObj[k] = solvedMap[k] || "未作答"; });
+
+      const record = {
+        displayPlayer: display,
+        score: totalScore,
+        wrongCount: totalWrongCount,
+        timeText: timeText,
+        answers: answersObj
+      };
+
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(record));
+      } catch (e) {}
+
+      renderCertificateView(record);
       popConfetti();
       submitToGoogleSheet(false);
     }
+
+    function teacherUnlock() {
+      const pin = prompt("🔑 請輸入老師解鎖密碼（清除本機作答鎖定，換下一位同學使用）：");
+      if (pin === null) return;
+      if (pin.trim() === TEACHER_PIN) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (e) {}
+        alert("✅ 已解鎖！畫面將重新載入，可以讓下一位同學作答囉！");
+        location.reload();
+      } else {
+        alert("❌ 密碼不正確喔！只有老師才能解鎖重測。");
+      }
+    }
+
+    // 載入頁面時檢查是否已經作答過（防止重整或重掃 QR Code 重複送出）
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const record = JSON.parse(saved);
+          hasSubmitted = true;
+          renderCertificateView(record);
+          const statusEl = document.getElementById('syncStatus');
+          statusEl.textContent = '🔒 你已完成本次闖關並送出成績（每人限作答一次）';
+          statusEl.style.background = '#E2F7D5';
+          statusEl.style.color = '#245714';
+        }
+      } catch (e) {}
+    });
 
     function openModal(id) { document.getElementById(id).classList.add('open'); }
     function closeModal(id) { document.getElementById(id).classList.remove('open'); }
